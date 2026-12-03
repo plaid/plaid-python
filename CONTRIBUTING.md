@@ -4,15 +4,13 @@ Instructions for contributing to [plaid-python][1]. A python client library for 
 
 ## Setup
 
-Have a valid version of Python3 installed, as well as docker.
+The package supports Python 3.10 and later. Install [Poetry](https://python-poetry.org/), then install the dependencies with `poetry install`.
 
 ## Running Tests
 
-1. To build the docker image for the client tests, run `docker build -t plaid-python .`.
-2. Go to the [Plaid Dashboard](https://dashboard.plaid.com/) and copy and paste your `client_id` and sandbox `secret` into the following command.
-3. Run `docker run --rm -e CLIENT_ID=$CLIENT_ID -e SECRET=$SECRET plaid-python`.
-
-If you wish to run a single test, edit the `tox.ini` file and rebuild the docker image using the command from step 1.
+- Type-check with `poetry run mypy .`.
+- Run the unit and WireMock-backed tests with `poetry run pytest -n auto .`. The wire tests start a WireMock container, so Docker must be running.
+- Run the previous SDK's Sandbox tests (`plaid.legacy`) by copying your `client_id` and Sandbox `secret` from the [Plaid Dashboard](https://dashboard.plaid.com/) into `CLIENT_ID` and `SECRET`, then running `poetry run pytest tests/legacy/*_integration.py`. A plain `pytest` run doesn't collect them.
 
 [1]: https://github.com/plaid/plaid-python
 [2]: https://plaid.com

@@ -1,10 +1,8 @@
 # plaid-python [![PyPI version](https://badge.fury.io/py/plaid-python.svg)](https://badge.fury.io/py/plaid-python)
 
-> **Help shape Plaid’s next-generation SDKs**
->
-> We’re modernizing Plaid’s SDKs and looking for developers to try early releases and share feedback. [Register your interest](https://docs.google.com/forms/d/e/1FAIpQLScuhIBKCGcxrDQXLZA0nyTdJEW83J-VEr8E08KMKkT0EjmxBQ/viewform) and we’ll follow up when an early release is available for your language. No migration is required today.
-
 The official python client library for the [Plaid API][1], which is generated from our [OpenAPI spec](https://github.com/plaid/plaid-openapi).
+
+Version 48 introduces a new SDK with endpoints grouped by product, keyword arguments instead of request models, typed errors, an async client, and pagers for many paginated endpoints. The previous SDK remains available as `plaid.legacy`, so you can migrate one endpoint at a time. See the [Python SDK Migration Guide](MIGRATION.md) for upgrade instructions.
 
 ## Table of Contents
 
@@ -22,11 +20,11 @@ The official python client library for the [Plaid API][1], which is generated fr
 
 ## Installation
 
-This library only supports `python3`!
-
 ```console
 $ pip3 install plaid-python
 ```
+
+The package supports Python 3.10 and later.
 
 ## Versioning
 
@@ -40,13 +38,15 @@ All users are strongly recommended to use a recent version of the library, as ol
 
 ## Getting Started
 
+The examples in this README use the bundled previous SDK. Import it from `plaid.legacy`; `import plaid.legacy as plaid` keeps names such as `plaid.Configuration` and `plaid.ApiException` working. For the new SDK, see the [migration guide](MIGRATION.md).
+
 ### Calling Endpoints
 
 To call an endpoint you must create a `PlaidApi` object.
 
 ```python
-import plaid
-from plaid.api import plaid_api
+import plaid.legacy as plaid
+from plaid.legacy.api import plaid_api
 
 # Available environments are
 # 'Production'
@@ -67,11 +67,11 @@ Each endpoint returns a response model, such as `TransactionsSyncResponse`. Acce
 
 ### Errors
 
-All non-200 responses will throw a `plaid.ApiException`.
+All non-200 responses will throw a `plaid.legacy.ApiException`.
 
 ```python
-import plaid
-from plaid.model.asset_report_get_request import AssetReportGetRequest
+import plaid.legacy as plaid
+from plaid.legacy.model.asset_report_get_request import AssetReportGetRequest
 
 try:
     request = AssetReportGetRequest(
@@ -129,15 +129,15 @@ a = datetime(2022, 5, 5, 22, 35, 49, tzinfo=timezone.utc)
 
 ## Examples
 
-For more examples, see the [test suites](https://github.com/plaid/plaid-python/tree/master/tests), [Quickstart](https://github.com/plaid/quickstart/tree/master/python), or [API Reference documentation](https://plaid.com/docs/api/).
+For more examples, see the [test suites](https://github.com/plaid/plaid-python/tree/master/tests/legacy), [Quickstart](https://github.com/plaid/quickstart/tree/master/python), or [API Reference documentation](https://plaid.com/docs/api/).
 
 ### Create an Item using Link
 
 Exchange a `public_token` from [Plaid Link][4] for a Plaid access token:
 
 ```python
-import plaid
-from plaid.model.item_public_token_exchange_request import ItemPublicTokenExchangeRequest
+import plaid.legacy as plaid
+from plaid.legacy.model.item_public_token_exchange_request import ItemPublicTokenExchangeRequest
 
 # the public token is received from Plaid Link
 exchange_request = ItemPublicTokenExchangeRequest(
@@ -150,8 +150,8 @@ access_token = exchange_response['access_token']
 ### Remove Item
 
 ```python
-import plaid
-from plaid.model.item_remove_request import ItemRemoveRequest
+import plaid.legacy as plaid
+from plaid.legacy.model.item_remove_request import ItemRemoveRequest
 
 # Provide the access token for the Item you want to remove
 request = ItemRemoveRequest(
@@ -163,8 +163,8 @@ response = client.item_remove(request)
 ### Retrieve Transactions (preferred method)
 
 ```python
-import plaid
-from plaid.model.transactions_sync_request import TransactionsSyncRequest
+import plaid.legacy as plaid
+from plaid.legacy.model.transactions_sync_request import TransactionsSyncRequest
 
 request = TransactionsSyncRequest(
     access_token=access_token,
@@ -186,9 +186,9 @@ while (response['has_more']):
 ### Retrieve Transactions (older method)
 
 ```python
-import plaid
-from plaid.model.transactions_get_request_options import TransactionsGetRequestOptions
-from plaid.model.transactions_get_request import TransactionsGetRequest
+import plaid.legacy as plaid
+from plaid.legacy.model.transactions_get_request_options import TransactionsGetRequestOptions
+from plaid.legacy.model.transactions_get_request import TransactionsGetRequest
 
 request = TransactionsGetRequest(
     access_token=access_token,
@@ -211,12 +211,13 @@ while len(transactions) < response['total_transactions']:
         options=options
     )
     response = client.transactions_get(request)
+    transactions += response['transactions']
 ```
 
 ### Retrieve Asset Report PDF
 
 ```python
-from plaid.model.asset_report_pdf_get_request import AssetReportPDFGetRequest
+from plaid.legacy.model.asset_report_pdf_get_request import AssetReportPDFGetRequest
 
 pdf_request = AssetReportPDFGetRequest(asset_report_token=PDF_TOKEN)
 pdf = client.asset_report_pdf_get(pdf_request)
@@ -253,8 +254,8 @@ Client(
 To:
 
 ```python
-import plaid
-from plaid.api import plaid_api
+import plaid.legacy as plaid
+from plaid.legacy.api import plaid_api
 configuration = plaid.Configuration(
     host=plaid.Environment.Sandbox,
     api_key={
@@ -280,9 +281,9 @@ response = client.Auth.get(access_token)
 To:
 
 ```python
-import plaid
-from plaid.model.auth_get_request import AuthGetRequest
-from plaid.model.auth_get_request_options import AuthGetRequestOptions
+import plaid.legacy as plaid
+from plaid.legacy.model.auth_get_request import AuthGetRequest
+from plaid.legacy.model.auth_get_request_options import AuthGetRequestOptions
 
 ag_request = AuthGetRequest(
     access_token=access_token
@@ -349,8 +350,8 @@ country_codes=[CountryCode('US')],
 
 Some configuration options, including request timeouts, have moved from global (client-level) to being specified a per-request level, and additional configuration options have been added.
 
-Global configuration options: [configuration.py](https://github.com/plaid/plaid-python/blob/master/plaid/configuration.py)
-Per-request configuration options: [api_client.py](https://github.com/plaid/plaid-python/blob/master/plaid/api_client.py#L117)
+Global configuration options: [configuration.py](https://github.com/plaid/plaid-python/blob/master/src/plaid/legacy/configuration.py)
+Per-request configuration options: [api_client.py](https://github.com/plaid/plaid-python/blob/master/src/plaid/legacy/api_client.py#L118)
 
 From:
 
