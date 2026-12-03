@@ -1,0 +1,38 @@
+{
+  "cliVersion": "5.134.0",
+  "generatorName": "fernapi/fern-python-sdk",
+  "generatorVersion": "5.41.1",
+  "generatorConfig": {
+    "package_name": "plaid",
+    "client": {
+      "class_name": "Plaid",
+      "filename": "client.py"
+    },
+    "pydantic_config": {
+      "skip_validation": true
+    },
+    "use_typeddict_requests": true,
+    "use_typeddict_requests_for_file_upload": true,
+    "wire_tests": {
+      "enabled": true
+    },
+    "default_max_retries": 0,
+    "timeout": "infinity",
+    "user-agent": "Plaid Python v{version}",
+    "extra_dependencies": {
+      "urllib3": ">=1.25.3",
+      "python-dateutil": ">=2.5.3",
+      "nulltype": ">=2.3.1"
+    },
+    "mypy_exclude": [
+      "^src/plaid/legacy/",
+      "^tests/legacy/"
+    ]
+  },
+  "originGitCommit": "f1a83e1ff13066a8677747472d618faf29af8b91",
+  "originGitCommitIsDirty": true,
+  "invokedBy": "ci",
+  "requestedVersion": "48.0.0",
+  "ciProvider": "github",
+  "sdkVersion": "48.0.0"
+}
