@@ -33,7 +33,7 @@ jobs:
               exit 0
             fi
             # --noconftest skips tests/conftest.py, which starts WireMock for the new SDK's wire tests.
-            poetry run pytest -rP --noconftest tests/legacy/*_integration.py
+            poetry run python -m pytest -rP --noconftest tests/legacy/*_integration.py
 
 workflows:
   build:
