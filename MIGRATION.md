@@ -32,7 +32,7 @@ plaid-python>=48,<49
 ```
 
 > [!NOTE]
-> Version 48 supports Python 3.10 and later.
+> Version 48 supports Python 3.10 and later. It requires `pydantic` 1.9.2 or later (2.7.1 or later on pydantic v2) and `httpx` 0.21.2 or later.
 
 ## Switch your imports to the legacy package
 
@@ -290,6 +290,8 @@ with open("asset-report.pdf", "wb") as f:
 ```
 
 To set the size of each chunk, pass `request_options={"chunk_size": 65536}`.
+
+Methods that download a file, such as `asset_report.get_pdf`, return an async iterator on `AsyncPlaid`: read them with `async for chunk in client.asset_report.get_pdf(...)`, not `await`.
 
 ### Uploads
 

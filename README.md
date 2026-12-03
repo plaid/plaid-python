@@ -350,8 +350,8 @@ country_codes=[CountryCode('US')],
 
 Some configuration options, including request timeouts, have moved from global (client-level) to being specified a per-request level, and additional configuration options have been added.
 
-Global configuration options: [configuration.py](https://github.com/plaid/plaid-python/blob/master/plaid/configuration.py)
-Per-request configuration options: [api_client.py](https://github.com/plaid/plaid-python/blob/master/plaid/api_client.py#L117)
+Global configuration options: [configuration.py](https://github.com/plaid/plaid-python/blob/master/src/plaid/legacy/configuration.py)
+Per-request configuration options: [api_client.py](https://github.com/plaid/plaid-python/blob/master/src/plaid/legacy/api_client.py#L118)
 
 From:
 
