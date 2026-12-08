@@ -30,13 +30,13 @@ jobs:
       pull-requests: read
       statuses: read
       attestations: read
-    uses: plaid/plaid-openapi/.github/workflows/tag-sdk-candidate.yml@325eefec43ba2b8172639f01a3c50786a4b576e1
+    uses: plaid/plaid-openapi/.github/workflows/tag-sdk-candidate.yml@9c198df0717556bc9b261db8963543192cd99a36
     secrets:
       SDK_CIRCLECI_READ_TOKEN: ${{ secrets.SDK_CIRCLECI_READ_TOKEN }}
       SDK_RELEASE_APP_PRIVATE_KEY: ${{ secrets.SDK_RELEASE_APP_PRIVATE_KEY }}
       SDK_SIGNING_PRIVATE_KEY: ${{ secrets.SDK_SIGNING_PRIVATE_KEY }}
     with:
       language: python
-      controls_commit: 325eefec43ba2b8172639f01a3c50786a4b576e1
+      controls_commit: 9c198df0717556bc9b261db8963543192cd99a36
       pr: ${{ inputs.pr || format('{0}', github.event.pull_request.number) }}
       publish: ${{ github.event_name == 'pull_request' || inputs.publish }}
