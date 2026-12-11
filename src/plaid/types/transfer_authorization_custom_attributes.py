@@ -4,7 +4,7 @@ import typing
 
 TransferAuthorizationCustomAttributes = typing.Optional[typing.Dict[str, typing.Optional[str]]]
 """
-A free-form map of client-supplied risk-relevant context for this authorization. Plaid may use these attributes to inform future versions of our risk models.
+A free-form map of client-supplied risk-relevant context for this authorization. For guarantee requests, Plaid uses these attributes when evaluating the guarantee. Plaid may also use them to inform future versions of its risk models.
 
 The following limitations apply:
 Keys must match the regular expression `^[A-Za-z0-9_.-]{1,40}$`

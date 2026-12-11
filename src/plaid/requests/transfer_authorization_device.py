@@ -5,7 +5,7 @@ import typing_extensions
 
 class TransferAuthorizationDeviceParams(typing_extensions.TypedDict):
     """
-    Information about the device being used to initiate the authorization. These fields are not currently incorporated into the risk check.
+    Information about the device being used to initiate the authorization. Plaid sends these fields to its risk evaluation for the authorization, including guarantee decisions.
     """
 
     ip_address: typing_extensions.NotRequired[str]

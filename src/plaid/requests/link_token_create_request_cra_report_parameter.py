@@ -26,7 +26,7 @@ class LinkTokenCreateRequestCraReportParameterParams(typing_extensions.TypedDict
 
     days_requested: typing_extensions.NotRequired[typing.Optional[int]]
     """
-    The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.
+    The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when `consumer_report_permissible_purpose` is set, unless the only Plaid Check product is `cra_network_insights` or the Link token is for update mode.
     """
 
     days_required: typing_extensions.NotRequired[typing.Optional[int]]

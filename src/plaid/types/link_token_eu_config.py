@@ -9,12 +9,12 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 
 class LinkTokenEuConfig(UncheckedBaseModel):
     """
-    Configuration parameters for EU flows
+    Deprecated. Configured Modular Link, which is no longer supported.
     """
 
     headless: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    If `true`, open Link without an initial UI. Defaults to `false`.
+    Deprecated. Opened Link in Modular Link mode, without an initial UI. Modular Link is no longer supported.
     """
 
     if IS_PYDANTIC_V2:

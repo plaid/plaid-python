@@ -10,7 +10,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 
 class TransferAuthorizationUserAttributes(UncheckedBaseModel):
     """
-    Typed attributes of the end user that Plaid models directly in transfer authorization decisioning. Use `custom_attributes` for any other risk-relevant context.
+    Typed attributes of the end user that Plaid uses when evaluating a guarantee request. Use `custom_attributes` for any other risk-relevant context.
     """
 
     account_created_time: typing.Optional[dt.datetime] = pydantic.Field(default=None)

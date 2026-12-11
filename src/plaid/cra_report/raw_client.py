@@ -271,7 +271,7 @@ class RawCraReportClient:
         scope : typing.Optional[CraReportScope]
 
         report_id : typing.Optional[str]
-            A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when `scope` is `CLIENT_USER`. When provided, that specific report is returned. Otherwise, the most recent report matching the request is returned. Omit this field when retrieving a report without a prior `/cra/report/create` or `/link/token/create` request.
+            A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when `scope` is `CLIENT_USER`. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a `REPORT_NOT_FOUND` error if that data is missing or expired. Omit this field when retrieving a report without a prior `/cra/report/create` or `/link/token/create` request.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -622,7 +622,7 @@ class AsyncRawCraReportClient:
         scope : typing.Optional[CraReportScope]
 
         report_id : typing.Optional[str]
-            A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when `scope` is `CLIENT_USER`. When provided, that specific report is returned. Otherwise, the most recent report matching the request is returned. Omit this field when retrieving a report without a prior `/cra/report/create` or `/link/token/create` request.
+            A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when `scope` is `CLIENT_USER`. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a `REPORT_NOT_FOUND` error if that data is missing or expired. Omit this field when retrieving a report without a prior `/cra/report/create` or `/link/token/create` request.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

@@ -5,10 +5,10 @@ import typing_extensions
 
 class LinkTokenEuConfigParams(typing_extensions.TypedDict):
     """
-    Configuration parameters for EU flows
+    Deprecated. Configured Modular Link, which is no longer supported.
     """
 
     headless: typing_extensions.NotRequired[bool]
     """
-    If `true`, open Link without an initial UI. Defaults to `false`.
+    Deprecated. Opened Link in Modular Link mode, without an initial UI. Modular Link is no longer supported.
     """

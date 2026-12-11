@@ -55,7 +55,7 @@ class PlaidError(UncheckedBaseModel):
     """
     In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.
     
-    `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR` or `CHECK_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object.
+    `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR`, `CHECK_REPORT_ERROR`, or `CRA_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object.
     """
 
     status: typing.Optional[int] = pydantic.Field(default=None)

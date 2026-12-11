@@ -11,7 +11,7 @@
 """
 
 
-__version__ = "48.1.0"
+__version__ = "48.2.0"
 
 # import ApiClient
 from plaid.legacy.api_client import ApiClient

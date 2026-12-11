@@ -37,12 +37,12 @@ class BaseClientWrapper:
         import platform
 
         headers: typing.Dict[str, str] = {
-            "User-Agent": "Plaid Python v48.1.0",
+            "User-Agent": "Plaid Python v48.2.0",
             "X-Fern-Language": "Python",
             "X-Fern-Runtime": f"python/{platform.python_version()}",
             "X-Fern-Platform": f"{platform.system().lower()}/{platform.release()}",
             "X-Fern-SDK-Name": "plaid-python",
-            "X-Fern-SDK-Version": "48.1.0",
+            "X-Fern-SDK-Version": "48.2.0",
             **(self.get_custom_headers() or {}),
         }
         if self._client_id is not None:
