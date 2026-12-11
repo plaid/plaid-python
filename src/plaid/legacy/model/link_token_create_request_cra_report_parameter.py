@@ -170,7 +170,7 @@ class LinkTokenCreateRequestCraReportParameter(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             client_report_id (str, none_type): Client-generated identifier, which can be used by lenders to track loan applications.. [optional]  # noqa: E501
-            days_requested (int, none_type): The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.. [optional]  # noqa: E501
+            days_requested (int, none_type): The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when `consumer_report_permissible_purpose` is set, unless the only Plaid Check product is `cra_network_insights` or the Link token is for update mode.. [optional]  # noqa: E501
             days_required (int, none_type): The minimum number of days of data required for the report to be successfully generated.. [optional]  # noqa: E501
             include_investments (bool, none_type): Indicates that investment data should be extracted from the linked account(s).. [optional]  # noqa: E501
             include_identity_match (bool, none_type): Indicates that identity match results should be included for all products in the report that contain identity information. Defaults to `false`.. [optional]  # noqa: E501
@@ -267,7 +267,7 @@ class LinkTokenCreateRequestCraReportParameter(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             client_report_id (str, none_type): Client-generated identifier, which can be used by lenders to track loan applications.. [optional]  # noqa: E501
-            days_requested (int, none_type): The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.. [optional]  # noqa: E501
+            days_requested (int, none_type): The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when `consumer_report_permissible_purpose` is set, unless the only Plaid Check product is `cra_network_insights` or the Link token is for update mode.. [optional]  # noqa: E501
             days_required (int, none_type): The minimum number of days of data required for the report to be successfully generated.. [optional]  # noqa: E501
             include_investments (bool, none_type): Indicates that investment data should be extracted from the linked account(s).. [optional]  # noqa: E501
             include_identity_match (bool, none_type): Indicates that identity match results should be included for all products in the report that contain identity information. Defaults to `false`.. [optional]  # noqa: E501

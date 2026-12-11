@@ -440,7 +440,7 @@ conf = plaid.legacy.Configuration(
                "OS: {env}\n"\
                "Python Version: {pyversion}\n"\
                "Version of the API: 2020-09-14_1.822.3\n"\
-               "SDK Package Version: 48.1.0".\
+               "SDK Package Version: 48.2.0".\
                format(env=sys.platform, pyversion=sys.version)
 
     def get_host_settings(self):

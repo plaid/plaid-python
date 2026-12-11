@@ -9,7 +9,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 
 class TransferAuthorizationDevice(UncheckedBaseModel):
     """
-    Information about the device being used to initiate the authorization. These fields are not currently incorporated into the risk check.
+    Information about the device being used to initiate the authorization. Plaid sends these fields to its risk evaluation for the authorization, including guarantee decisions.
     """
 
     ip_address: typing.Optional[str] = pydantic.Field(default=None)

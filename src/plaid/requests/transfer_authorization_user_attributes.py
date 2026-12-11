@@ -8,7 +8,7 @@ import typing_extensions
 
 class TransferAuthorizationUserAttributesParams(typing_extensions.TypedDict):
     """
-    Typed attributes of the end user that Plaid models directly in transfer authorization decisioning. Use `custom_attributes` for any other risk-relevant context.
+    Typed attributes of the end user that Plaid uses when evaluating a guarantee request. Use `custom_attributes` for any other risk-relevant context.
     """
 
     account_created_time: typing_extensions.NotRequired[typing.Optional[dt.datetime]]

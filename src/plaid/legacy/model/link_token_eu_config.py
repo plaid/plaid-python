@@ -135,7 +135,7 @@ class LinkTokenEUConfig(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            headless (bool): If `true`, open Link without an initial UI. Defaults to `false`.. [optional]  # noqa: E501
+            headless (bool): Deprecated. Opened Link in Modular Link mode, without an initial UI. Modular Link is no longer supported.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -221,7 +221,7 @@ class LinkTokenEUConfig(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            headless (bool): If `true`, open Link without an initial UI. Defaults to `false`.. [optional]  # noqa: E501
+            headless (bool): Deprecated. Opened Link in Modular Link mode, without an initial UI. Modular Link is no longer supported.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
