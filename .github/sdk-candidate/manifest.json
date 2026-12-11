@@ -1,0 +1,12 @@
+{
+  "breaking": false,
+  "language": "python",
+  "package_name": "plaid_python-48.1.0-py3-none-any.whl",
+  "package_sha256": "5457c861d73ea69d4bc456d3cb32304fad86ce7d43dba33cd77c0be11b9de070",
+  "patch_sha256": "258af2cb32207f8f9b6ad5195f0e093f31eb99cbaf295d1bfc1106e2eb9e8c25",
+  "schema_version": 2,
+  "sdk_base": "589f3bfb1a4ec0d83d8496d6fa392242beeb889f",
+  "sdk_tree": "e04e47682fe3560353d71791dfedd9e22ce8893e",
+  "source_commit": "2b0e5ab8f644f99b95c99bbbf941d7a3c85b2ad7",
+  "version": "48.1.0"
+}

@@ -1,5 +1,13 @@
 See full changelog for the OpenAPI Schema (OAS) [here](https://github.com/plaid/plaid-openapi/blob/master/CHANGELOG.md).
 
+# 48.1.0
+- Update both clients to [OpenAPI 2020-09-14_1.822.3](https://github.com/plaid/plaid-openapi/blob/2b0e5ab8f644f99b95c99bbbf941d7a3c85b2ad7/CHANGELOG.md).
+
+## OpenAPI Schema Changes
+### 2020-09-14_1.822.3
+
+- Add `PENDING_EXPIRATION` to the webhooks `/sandbox/item/fire_webhook` can fire.
+
 # 48.0.0
 - Version 48 introduces a new SDK, with the previous SDK available as `plaid.legacy` (`import plaid.legacy`). See the [migration guide](MIGRATION.md) for upgrade instructions.
 - Version 48 requires Python 3.10 or later.

@@ -6,7 +6,7 @@ license-files = ["LICENSE"]
 
 [tool.poetry]
 name = "plaid-python"
-version = "48.0.0"
+version = "48.1.0"
 description = "Python client library for the Plaid API and Link"
 readme = "README.md"
 authors = [

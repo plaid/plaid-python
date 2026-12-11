@@ -12,6 +12,7 @@ SandboxItemFireWebhookRequestWebhookCode = typing.Union[
         "USER_ACCOUNT_REVOKED",
         "PENDING_DISCONNECT",
         "CONSENT_UPDATED",
+        "PENDING_EXPIRATION",
         "RECURRING_TRANSACTIONS_UPDATE",
         "LOGIN_REPAIRED",
         "SYNC_UPDATES_AVAILABLE",

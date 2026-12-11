@@ -29,10 +29,10 @@
       "^tests/legacy/"
     ]
   },
-  "originGitCommit": "f1a83e1ff13066a8677747472d618faf29af8b91",
+  "originGitCommit": "2b0e5ab8f644f99b95c99bbbf941d7a3c85b2ad7",
   "originGitCommitIsDirty": true,
   "invokedBy": "ci",
-  "requestedVersion": "48.0.0",
+  "requestedVersion": "48.1.0",
   "ciProvider": "github",
-  "sdkVersion": "48.0.0"
+  "sdkVersion": "48.1.0"
 }
