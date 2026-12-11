@@ -1,7 +1,5 @@
 name: CI
 
-# Type-checks and runs the unit and wire tests on the package's minimum Python. The wire tests
-# start WireMock with docker compose. Publishing is in publish.yml.
 on:
   pull_request:
   push:
@@ -15,29 +13,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: "3.10"
-
+          python-version: '3.10'
       - name: Install Poetry
         run: python -m pip install poetry==2.5.1
-
       - name: Install dependencies
         run: poetry install
-
+      - name: Load plaid and plaid.legacy
+        run: |
+          poetry run python -c 'import plaid; plaid.Plaid'
+          poetry run python -c 'import plaid.legacy; from plaid.legacy.api import plaid_api; plaid_api.PlaidApi'
       - name: Type-check
         run: poetry run mypy .
-
       - name: Unit and wire tests
         run: poetry run pytest -rP -n auto .
-
       - name: Unit and wire tests with aiohttp
         run: |
           poetry install --extras aiohttp
