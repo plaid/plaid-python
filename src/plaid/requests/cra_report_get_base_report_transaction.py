@@ -44,6 +44,12 @@ class CraReportGetBaseReportTransactionParams(typing_extensions.TypedDict):
     """
 
     credit_category: typing.Optional[CreditCategoryParams]
+    """
+    Information describing the intent of the transaction. Most relevant for credit use cases, but not limited to such use cases.
+    
+    For a full list of credit categories, see the [`V1` taxonomy csv file](https://plaid.com/documents/credit-category-taxonomy.csv) for a `V1` Base Report or the [`V2` taxonomy csv file](https://plaid.com/documents/credit-category-v2-taxonomy.csv) for a `V2` Base Report.
+    """
+
     check_number: typing.Optional[str]
     """
     The check number of the transaction. Only populated for check transactions.

@@ -6,6 +6,7 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.pagination import AsyncPager, SyncPager
 from ..core.request_options import RequestOptions
 from ..requests.originating_fund_source import OriginatingFundSourceParams
+from ..requests.wallet_payee_verification_create_counterparty import WalletPayeeVerificationCreateCounterpartyParams
 from ..requests.wallet_transaction_amount import WalletTransactionAmountParams
 from ..requests.wallet_transaction_counterparty import WalletTransactionCounterpartyParams
 from ..requests.wallet_transaction_list_request_options import WalletTransactionListRequestOptionsParams
@@ -14,6 +15,9 @@ from ..types.wallet_create_response import WalletCreateResponse
 from ..types.wallet_get_response import WalletGetResponse
 from ..types.wallet_iso_currency_code import WalletIsoCurrencyCode
 from ..types.wallet_list_response import WalletListResponse
+from ..types.wallet_payee_verification_create_response import WalletPayeeVerificationCreateResponse
+from ..types.wallet_payee_verification_get_response import WalletPayeeVerificationGetResponse
+from ..types.wallet_payee_verification_idempotency_key import WalletPayeeVerificationIdempotencyKey
 from ..types.wallet_transaction import WalletTransaction
 from ..types.wallet_transaction_execute_response import WalletTransactionExecuteResponse
 from ..types.wallet_transaction_get_response import WalletTransactionGetResponse
@@ -166,6 +170,7 @@ class WalletClient:
         reference: str,
         user_id: typing.Optional[str] = OMIT,
         originating_fund_source: typing.Optional[OriginatingFundSourceParams] = OMIT,
+        payee_verification_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> WalletTransactionExecuteResponse:
         """
@@ -185,13 +190,16 @@ class WalletClient:
         amount : WalletTransactionAmountParams
 
         reference : str
-            A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.
+            A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.
             Ensure that the `reference` field is unique for each transaction.
 
         user_id : typing.Optional[str]
             The `user_id` of the end user the transaction is for, as returned by [`/user/create`](https://plaid.com/docs/api/users/#usercreate). The user must have a `name` and either an email address or a phone number. Required for new integrations.
 
         originating_fund_source : typing.Optional[OriginatingFundSourceParams]
+
+        payee_verification_id : typing.Optional[str]
+            The ID of a payee verification from `/wallet/payee/verification/create`. The payout uses that check's result and does not run another check. Plaid rejects the request if the check is for a different wallet or a different payee account, or if the check's status is `ERROR`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -226,6 +234,7 @@ class WalletClient:
             reference=reference,
             user_id=user_id,
             originating_fund_source=originating_fund_source,
+            payee_verification_id=payee_verification_id,
             request_options=request_options,
         )
         return _response.data
@@ -319,6 +328,96 @@ class WalletClient:
         return self._raw_client.list_transactions(
             wallet_id=wallet_id, cursor=cursor, count=count, options=options, request_options=request_options
         )
+
+    def create_payee_verification(
+        self,
+        *,
+        idempotency_key: WalletPayeeVerificationIdempotencyKey,
+        wallet_id: str,
+        counterparty: WalletPayeeVerificationCreateCounterpartyParams,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> WalletPayeeVerificationCreateResponse:
+        """
+        Check whether the name you have for a payee matches the account holder name at the payee's bank, before you send a payout. Provide the payee's name and either UK account details (account number and sort code) or an IBAN. Plaid runs the check that applies to the account: Confirmation of Payee for UK accounts and Verification of Payee for IBANs.
+
+        The check does not create a payout or move any funds. To use the result for a later payout, pass the returned `payee_verification_id` to `/wallet/transaction/execute`.
+
+        Parameters
+        ----------
+        idempotency_key : WalletPayeeVerificationIdempotencyKey
+
+        wallet_id : str
+            The ID of the e-wallet the payout would be sent from
+
+        counterparty : WalletPayeeVerificationCreateCounterpartyParams
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        WalletPayeeVerificationCreateResponse
+            OK
+
+        Examples
+        --------
+        from plaid import Plaid
+
+        client = Plaid(
+            client_id="YOUR_CLIENT_ID",
+            version="2020-09-14",
+            secret="YOUR_SECRET",
+        )
+        client.wallet.create_payee_verification(
+            idempotency_key="idempotency_key",
+            wallet_id="wallet_id",
+            counterparty={"name": "name", "numbers": {}},
+        )
+        """
+        _response = self._raw_client.create_payee_verification(
+            idempotency_key=idempotency_key,
+            wallet_id=wallet_id,
+            counterparty=counterparty,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def get_payee_verification(
+        self, *, payee_verification_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> WalletPayeeVerificationGetResponse:
+        """
+        Fetch a payee verification that was created with `/wallet/payee/verification/create`. This returns the stored check and does not run a new one.
+
+        Parameters
+        ----------
+        payee_verification_id : str
+            The ID of the payee verification, as returned by `/wallet/payee/verification/create`
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        WalletPayeeVerificationGetResponse
+            OK
+
+        Examples
+        --------
+        from plaid import Plaid
+
+        client = Plaid(
+            client_id="YOUR_CLIENT_ID",
+            version="2020-09-14",
+            secret="YOUR_SECRET",
+        )
+        client.wallet.get_payee_verification(
+            payee_verification_id="payee_verification_id",
+        )
+        """
+        _response = self._raw_client.get_payee_verification(
+            payee_verification_id=payee_verification_id, request_options=request_options
+        )
+        return _response.data
 
 
 class AsyncWalletClient:
@@ -489,6 +588,7 @@ class AsyncWalletClient:
         reference: str,
         user_id: typing.Optional[str] = OMIT,
         originating_fund_source: typing.Optional[OriginatingFundSourceParams] = OMIT,
+        payee_verification_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> WalletTransactionExecuteResponse:
         """
@@ -508,13 +608,16 @@ class AsyncWalletClient:
         amount : WalletTransactionAmountParams
 
         reference : str
-            A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.
+            A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.
             Ensure that the `reference` field is unique for each transaction.
 
         user_id : typing.Optional[str]
             The `user_id` of the end user the transaction is for, as returned by [`/user/create`](https://plaid.com/docs/api/users/#usercreate). The user must have a `name` and either an email address or a phone number. Required for new integrations.
 
         originating_fund_source : typing.Optional[OriginatingFundSourceParams]
+
+        payee_verification_id : typing.Optional[str]
+            The ID of a payee verification from `/wallet/payee/verification/create`. The payout uses that check's result and does not run another check. Plaid rejects the request if the check is for a different wallet or a different payee account, or if the check's status is `ERROR`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -557,6 +660,7 @@ class AsyncWalletClient:
             reference=reference,
             user_id=user_id,
             originating_fund_source=originating_fund_source,
+            payee_verification_id=payee_verification_id,
             request_options=request_options,
         )
         return _response.data
@@ -669,3 +773,109 @@ class AsyncWalletClient:
         return await self._raw_client.list_transactions(
             wallet_id=wallet_id, cursor=cursor, count=count, options=options, request_options=request_options
         )
+
+    async def create_payee_verification(
+        self,
+        *,
+        idempotency_key: WalletPayeeVerificationIdempotencyKey,
+        wallet_id: str,
+        counterparty: WalletPayeeVerificationCreateCounterpartyParams,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> WalletPayeeVerificationCreateResponse:
+        """
+        Check whether the name you have for a payee matches the account holder name at the payee's bank, before you send a payout. Provide the payee's name and either UK account details (account number and sort code) or an IBAN. Plaid runs the check that applies to the account: Confirmation of Payee for UK accounts and Verification of Payee for IBANs.
+
+        The check does not create a payout or move any funds. To use the result for a later payout, pass the returned `payee_verification_id` to `/wallet/transaction/execute`.
+
+        Parameters
+        ----------
+        idempotency_key : WalletPayeeVerificationIdempotencyKey
+
+        wallet_id : str
+            The ID of the e-wallet the payout would be sent from
+
+        counterparty : WalletPayeeVerificationCreateCounterpartyParams
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        WalletPayeeVerificationCreateResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from plaid import AsyncPlaid
+
+        client = AsyncPlaid(
+            client_id="YOUR_CLIENT_ID",
+            version="2020-09-14",
+            secret="YOUR_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.wallet.create_payee_verification(
+                idempotency_key="idempotency_key",
+                wallet_id="wallet_id",
+                counterparty={"name": "name", "numbers": {}},
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_payee_verification(
+            idempotency_key=idempotency_key,
+            wallet_id=wallet_id,
+            counterparty=counterparty,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def get_payee_verification(
+        self, *, payee_verification_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> WalletPayeeVerificationGetResponse:
+        """
+        Fetch a payee verification that was created with `/wallet/payee/verification/create`. This returns the stored check and does not run a new one.
+
+        Parameters
+        ----------
+        payee_verification_id : str
+            The ID of the payee verification, as returned by `/wallet/payee/verification/create`
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        WalletPayeeVerificationGetResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from plaid import AsyncPlaid
+
+        client = AsyncPlaid(
+            client_id="YOUR_CLIENT_ID",
+            version="2020-09-14",
+            secret="YOUR_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.wallet.get_payee_verification(
+                payee_verification_id="payee_verification_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_payee_verification(
+            payee_verification_id=payee_verification_id, request_options=request_options
+        )
+        return _response.data

@@ -12,7 +12,7 @@ from .item_id import ItemId
 
 class CraReportGetHomeLendingItem(UncheckedBaseModel):
     """
-    An Item used to generate `cra_home_lending`, with each account's owners, identity match scores, and primary account prediction.
+    An Item used to generate `cra_home_lending_insights`, with each account's owners, identity match scores, and primary account prediction.
     """
 
     institution_id: str = pydantic.Field()

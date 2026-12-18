@@ -17,7 +17,6 @@ from ..errors.server_error import ServerError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..requests.business_verification_create_request_business import BusinessVerificationCreateRequestBusinessParams
-from ..requests.business_verification_create_request_options import BusinessVerificationCreateRequestOptionsParams
 from ..types.business_verification_create_response import BusinessVerificationCreateResponse
 from ..types.business_verification_get_response import BusinessVerificationGetResponse
 from ..types.business_verification_id import BusinessVerificationId
@@ -40,7 +39,11 @@ class RawBusinessVerificationClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[BusinessVerificationGetResponse]:
         """
-        Retrieve the current state of a specific business verification.
+        Retrieve the current status and results of a business verification. After receiving a `BUSINESS_VERIFICATION` webhook with `webhook_code: STATUS_UPDATED`, pass the payload's `business_verification_id` and call this endpoint in the Plaid environment specified in the payload.
+
+        If you haven't received a webhook with a final status, poll this endpoint in the same environment as `/business_verification/create`, using the `id` from that response as `business_verification_id`. Stop polling when the top-level `status` is `success` or `failed`. A verification in `pending_review` stays there until your team reviews its screening hits in the Plaid Dashboard, so it can remain in that state much longer than automated checks take.
+
+        Result objects can be `null` while checks are processing or when no result is available. Read the overall `status` and individual check results to determine the outcome.
 
         Parameters
         ----------
@@ -156,21 +159,32 @@ class RawBusinessVerificationClient:
     def create(
         self,
         *,
+        template_id: str,
         client_user_id: ClientUserId,
         business: BusinessVerificationCreateRequestBusinessParams,
-        options: typing.Optional[BusinessVerificationCreateRequestOptionsParams] = OMIT,
+        is_idempotent: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[BusinessVerificationCreateResponse]:
         """
-        Create a new business verification to check a business's identity and risk profile.
+        Create a business verification to check a business's identity and risk profile. Provide a published `template_id`, `client_user_id`, business name, and complete US business address. Plaid applies the active published version of the template in the requested environment. The template configures the checks, including optional website analysis and industry classification. The response identifies the applied template and version and includes `requested_checks` for the selected optional checks.
+
+        Verification processing is asynchronous. A newly created verification initially has `status: active`. Save the returned `id` to look up the verification. If you subscribe to the Business Verification status event, Plaid sends a `BUSINESS_VERIFICATION` webhook with `webhook_code: STATUS_UPDATED` whenever the verification's status changes, including when it moves to `pending_review` and when it reaches `success` or `failed`. Call `/business_verification/get` to retrieve the current status and results.
+
+        A duplicate create for the same client, `client_user_id`, and logical `template_id` returns HTTP 400 by default, regardless of template version. Set `is_idempotent` to `true` to return the existing verification and its originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when `is_idempotent` is `true`.
 
         Parameters
         ----------
+        template_id : str
+            Logical ID of the Business Verification template to apply. The server selects its active published version in this environment. Do not supply a template version.
+
         client_user_id : ClientUserId
 
         business : BusinessVerificationCreateRequestBusinessParams
 
-        options : typing.Optional[BusinessVerificationCreateRequestOptionsParams]
+        is_idempotent : typing.Optional[bool]
+            An optional flag specifying how to handle attempts to create a Business Verification when one already exists for this client, `client_user_id`, and logical `template_id`, regardless of template version. Applies only to `/business_verification/create`.
+            If true, return the existing Business Verification with HTTP 200, including its current results and originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when `is_idempotent` is `true`.
+            If omitted, null, or false, reject a duplicate create with HTTP 400. Setting this flag to false does not start a new verification attempt.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -184,15 +198,12 @@ class RawBusinessVerificationClient:
             "business_verification/create",
             method="POST",
             json={
+                "template_id": template_id,
                 "client_user_id": client_user_id,
                 "business": convert_and_respect_annotation_metadata(
                     object_=business, annotation=BusinessVerificationCreateRequestBusinessParams, direction="write"
                 ),
-                "options": convert_and_respect_annotation_metadata(
-                    object_=options,
-                    annotation=typing.Optional[BusinessVerificationCreateRequestOptionsParams],
-                    direction="write",
-                ),
+                "is_idempotent": is_idempotent,
             },
             headers={
                 "content-type": "application/json",
@@ -299,7 +310,11 @@ class AsyncRawBusinessVerificationClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[BusinessVerificationGetResponse]:
         """
-        Retrieve the current state of a specific business verification.
+        Retrieve the current status and results of a business verification. After receiving a `BUSINESS_VERIFICATION` webhook with `webhook_code: STATUS_UPDATED`, pass the payload's `business_verification_id` and call this endpoint in the Plaid environment specified in the payload.
+
+        If you haven't received a webhook with a final status, poll this endpoint in the same environment as `/business_verification/create`, using the `id` from that response as `business_verification_id`. Stop polling when the top-level `status` is `success` or `failed`. A verification in `pending_review` stays there until your team reviews its screening hits in the Plaid Dashboard, so it can remain in that state much longer than automated checks take.
+
+        Result objects can be `null` while checks are processing or when no result is available. Read the overall `status` and individual check results to determine the outcome.
 
         Parameters
         ----------
@@ -415,21 +430,32 @@ class AsyncRawBusinessVerificationClient:
     async def create(
         self,
         *,
+        template_id: str,
         client_user_id: ClientUserId,
         business: BusinessVerificationCreateRequestBusinessParams,
-        options: typing.Optional[BusinessVerificationCreateRequestOptionsParams] = OMIT,
+        is_idempotent: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[BusinessVerificationCreateResponse]:
         """
-        Create a new business verification to check a business's identity and risk profile.
+        Create a business verification to check a business's identity and risk profile. Provide a published `template_id`, `client_user_id`, business name, and complete US business address. Plaid applies the active published version of the template in the requested environment. The template configures the checks, including optional website analysis and industry classification. The response identifies the applied template and version and includes `requested_checks` for the selected optional checks.
+
+        Verification processing is asynchronous. A newly created verification initially has `status: active`. Save the returned `id` to look up the verification. If you subscribe to the Business Verification status event, Plaid sends a `BUSINESS_VERIFICATION` webhook with `webhook_code: STATUS_UPDATED` whenever the verification's status changes, including when it moves to `pending_review` and when it reaches `success` or `failed`. Call `/business_verification/get` to retrieve the current status and results.
+
+        A duplicate create for the same client, `client_user_id`, and logical `template_id` returns HTTP 400 by default, regardless of template version. Set `is_idempotent` to `true` to return the existing verification and its originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when `is_idempotent` is `true`.
 
         Parameters
         ----------
+        template_id : str
+            Logical ID of the Business Verification template to apply. The server selects its active published version in this environment. Do not supply a template version.
+
         client_user_id : ClientUserId
 
         business : BusinessVerificationCreateRequestBusinessParams
 
-        options : typing.Optional[BusinessVerificationCreateRequestOptionsParams]
+        is_idempotent : typing.Optional[bool]
+            An optional flag specifying how to handle attempts to create a Business Verification when one already exists for this client, `client_user_id`, and logical `template_id`, regardless of template version. Applies only to `/business_verification/create`.
+            If true, return the existing Business Verification with HTTP 200, including its current results and originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when `is_idempotent` is `true`.
+            If omitted, null, or false, reject a duplicate create with HTTP 400. Setting this flag to false does not start a new verification attempt.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -443,15 +469,12 @@ class AsyncRawBusinessVerificationClient:
             "business_verification/create",
             method="POST",
             json={
+                "template_id": template_id,
                 "client_user_id": client_user_id,
                 "business": convert_and_respect_annotation_metadata(
                     object_=business, annotation=BusinessVerificationCreateRequestBusinessParams, direction="write"
                 ),
-                "options": convert_and_respect_annotation_metadata(
-                    object_=options,
-                    annotation=typing.Optional[BusinessVerificationCreateRequestOptionsParams],
-                    direction="write",
-                ),
+                "is_idempotent": is_idempotent,
             },
             headers={
                 "content-type": "application/json",

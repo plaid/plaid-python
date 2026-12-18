@@ -58,7 +58,7 @@ class TransferLedgerEventParams(typing_extensions.TypedDict):
 
     type: str
     """
-    The type of ledger event. One of `transfer`, `refund`, `deposit`, `withdrawal`, `distribution`, or `manual_adjustment`.
+    The type of ledger event. One of `transfer`, `refund`, `deposit`, `withdrawal`, `distribution`, `manual_adjustment`, or `reinitiation`. `reinitiation` events come from Plaid reinitiating a returned transfer.
     """
 
     timestamp: dt.datetime

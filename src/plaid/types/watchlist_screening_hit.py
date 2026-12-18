@@ -7,6 +7,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .individual_watchlist_code import IndividualWatchlistCode
 from .internal_uid import InternalUid
+from .screening_hit_adverse_media import ScreeningHitAdverseMedia
 from .screening_hit_analysis import ScreeningHitAnalysis
 from .screening_hit_data import ScreeningHitData
 from .source_uid import SourceUid
@@ -18,7 +19,7 @@ from .watchlist_screening_hit_status import WatchlistScreeningHitStatus
 
 class WatchlistScreeningHit(UncheckedBaseModel):
     """
-    Data from a government watchlist or PEP list that has been attached to the screening.
+    Data from a government watchlist, PEP list, or adverse media coverage that has been attached to the screening.
     """
 
     id: WatchlistScreeningHitId
@@ -40,6 +41,7 @@ class WatchlistScreeningHit(UncheckedBaseModel):
 
     analysis: typing.Optional[ScreeningHitAnalysis] = None
     data: typing.Optional[ScreeningHitData] = None
+    adverse_media: typing.Optional[ScreeningHitAdverseMedia] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -74,7 +74,7 @@ class RawPartnerClient:
             The company name of the end customer being created. This will be used to display the end customer in the Plaid Dashboard. It will not be shown to end users.
 
         is_diligence_attested : bool
-            Denotes whether or not the partner has completed attestation of diligence for the end customer to be created.
+            Must be `true`. Confirms that the partner has completed diligence on the end customer to be created.
 
         legal_entity_name : str
             The end customer's legal name. This will be shared with financial institutions as part of the OAuth registration process. It will not be shown to end users.
@@ -88,10 +88,10 @@ class RawPartnerClient:
         address : PartnerEndCustomerAddressParams
 
         is_bank_addendum_completed : bool
-            Denotes whether the partner has forwarded the Plaid bank addendum to the end customer.
+            Must be `true`. Confirms that the partner has forwarded the Plaid bank addendum to the end customer.
 
         products : typing.Optional[typing.Sequence[Products]]
-            The products to be enabled for the end customer. If empty or `null`, this field will default to the products enabled for the reseller at the time this endpoint is called.
+            The products to be enabled for the end customer. If empty or `null`, defaults to the products enabled for the reseller in the end customer's country, excluding Transfer.
 
         create_link_customization : typing.Optional[bool]
             If `true`, the end customer's default Link customization will be set to match the partner's. You can always change the end customer's Link customization in the Plaid Dashboard. See the [Link Customization docs](https://plaid.com/docs/link/customization/) for more information. If you require the ability to programmatically create end customers using multiple different Link customization profiles, contact your Plaid account manager for assistance.
@@ -1341,7 +1341,7 @@ class AsyncRawPartnerClient:
             The company name of the end customer being created. This will be used to display the end customer in the Plaid Dashboard. It will not be shown to end users.
 
         is_diligence_attested : bool
-            Denotes whether or not the partner has completed attestation of diligence for the end customer to be created.
+            Must be `true`. Confirms that the partner has completed diligence on the end customer to be created.
 
         legal_entity_name : str
             The end customer's legal name. This will be shared with financial institutions as part of the OAuth registration process. It will not be shown to end users.
@@ -1355,10 +1355,10 @@ class AsyncRawPartnerClient:
         address : PartnerEndCustomerAddressParams
 
         is_bank_addendum_completed : bool
-            Denotes whether the partner has forwarded the Plaid bank addendum to the end customer.
+            Must be `true`. Confirms that the partner has forwarded the Plaid bank addendum to the end customer.
 
         products : typing.Optional[typing.Sequence[Products]]
-            The products to be enabled for the end customer. If empty or `null`, this field will default to the products enabled for the reseller at the time this endpoint is called.
+            The products to be enabled for the end customer. If empty or `null`, defaults to the products enabled for the reseller in the end customer's country, excluding Transfer.
 
         create_link_customization : typing.Optional[bool]
             If `true`, the end customer's default Link customization will be set to match the partner's. You can always change the end customer's Link customization in the Plaid Dashboard. See the [Link Customization docs](https://plaid.com/docs/link/customization/) for more information. If you require the ability to programmatically create end customers using multiple different Link customization profiles, contact your Plaid account manager for assistance.

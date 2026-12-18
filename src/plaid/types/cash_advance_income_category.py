@@ -14,7 +14,7 @@ class CashAdvanceIncomeCategory(UncheckedBaseModel):
 
     primary: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The primary income category, for example `EARNED_INCOME`, `RETIREMENT`, or `BENEFITS`. `null` if the category could not be determined.
+    The primary income category: `EARNED_INCOME`, `RETIREMENT`, or `BENEFITS`. Only streams in these categories are returned.
     """
 
     if IS_PYDANTIC_V2:

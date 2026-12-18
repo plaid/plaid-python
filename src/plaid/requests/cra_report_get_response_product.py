@@ -146,6 +146,15 @@ class CraReportGetResponseProduct_CraUltraficoParams(typing_extensions.TypedDict
     errors: typing.Sequence[typing.Optional[PlaidErrorParams]]
 
 
+class CraReportGetResponseProduct_CraHomeLendingInsightsParams(typing_extensions.TypedDict):
+    product: typing.Literal["cra_home_lending_insights"]
+    version: CraProductVersion
+    metadata: typing.Optional[CraReportGetHomeLendingMetadataParams]
+    attributes: typing.Optional[CraReportGetHomeLendingAttributesParams]
+    items: typing.Sequence[CraReportGetHomeLendingItemParams]
+    errors: typing.Sequence[typing.Optional[PlaidErrorParams]]
+
+
 CraReportGetResponseProductParams = typing.Union[
     CraReportGetResponseProduct_CraQualifyParams,
     CraReportGetResponseProduct_CraIncomeInsightsParams,
@@ -159,4 +168,5 @@ CraReportGetResponseProductParams = typing.Union[
     CraReportGetResponseProduct_CraIncomeCompleteParams,
     CraReportGetResponseProduct_CraPrismParams,
     CraReportGetResponseProduct_CraUltraficoParams,
+    CraReportGetResponseProduct_CraHomeLendingInsightsParams,
 ]

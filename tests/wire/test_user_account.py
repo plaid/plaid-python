@@ -10,9 +10,7 @@ def test_user_account_get_session() -> None:
     """Test getSession endpoint with WireMock"""
     test_id = "user.account.get_session.0"
     client = get_client(test_id)
-    client.user.account.get_session(
-        public_token="public_token",
-    )
+    client.user.account.get_session()
     verify_request_count(test_id, "POST", "/user_account/session/get", None, 1)
 
 
@@ -21,9 +19,7 @@ def test_user_account_get_session_throws_bad_request_error() -> None:
     test_id = "user.account.get_session.1"
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
-        client.user.account.get_session(
-            public_token="public_token",
-        )
+        client.user.account.get_session()
     assert exc_info.value.status_code == 400
     verify_request_count(test_id, "POST", "/user_account/session/get", None, 1)
 
@@ -33,9 +29,7 @@ def test_user_account_get_session_throws_unauthorized_error() -> None:
     test_id = "user.account.get_session.2"
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
-        client.user.account.get_session(
-            public_token="public_token",
-        )
+        client.user.account.get_session()
     assert exc_info.value.status_code == 401
     verify_request_count(test_id, "POST", "/user_account/session/get", None, 1)
 
@@ -45,9 +39,7 @@ def test_user_account_get_session_throws_too_many_requests_error() -> None:
     test_id = "user.account.get_session.3"
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
-        client.user.account.get_session(
-            public_token="public_token",
-        )
+        client.user.account.get_session()
     assert exc_info.value.status_code == 429
     verify_request_count(test_id, "POST", "/user_account/session/get", None, 1)
 
@@ -57,9 +49,7 @@ def test_user_account_get_session_throws_internal_server_error() -> None:
     test_id = "user.account.get_session.4"
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
-        client.user.account.get_session(
-            public_token="public_token",
-        )
+        client.user.account.get_session()
     assert exc_info.value.status_code == 500
     verify_request_count(test_id, "POST", "/user_account/session/get", None, 1)
 
@@ -69,9 +59,7 @@ def test_user_account_get_session_throws_client_request_error() -> None:
     test_id = "user.account.get_session.5"
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
-        client.user.account.get_session(
-            public_token="public_token",
-        )
+        client.user.account.get_session()
     assert exc_info.value.status_code == 400
     verify_request_count(test_id, "POST", "/user_account/session/get", None, 1)
 
@@ -81,9 +69,7 @@ def test_user_account_get_session_throws_server_error() -> None:
     test_id = "user.account.get_session.6"
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
-        client.user.account.get_session(
-            public_token="public_token",
-        )
+        client.user.account.get_session()
     assert exc_info.value.status_code == 500
     verify_request_count(test_id, "POST", "/user_account/session/get", None, 1)
 

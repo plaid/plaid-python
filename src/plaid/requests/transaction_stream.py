@@ -79,6 +79,10 @@ class TransactionStreamParams(typing_extensions.TypedDict):
 
     status: TransactionStreamStatus
     personal_finance_category: typing_extensions.NotRequired[typing.Optional[PersonalFinanceCategoryParams]]
+    """
+    The category of the transaction stream. Plaid maps it from the stream's legacy category instead of predicting it with a model, so `confidence_level` is always `UNKNOWN`. `version` is the taxonomy version of the returned category. If `v2` is requested and the category can't be mapped to the `v2` taxonomy, `version` is `v1`.
+    """
+
     is_user_modified: bool
     """
     As the ability to modify transactions streams has been discontinued, this field will always be `false`.

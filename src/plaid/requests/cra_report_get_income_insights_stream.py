@@ -40,3 +40,8 @@ class CraReportGetIncomeInsightsStreamParams(typing_extensions.TypedDict):
     """
     The transactions data for the income stream ordered by ascending date. Only populated when `scope` is `CLIENT_USER`; empty for any other scope.
     """
+
+    transaction_count: int
+    """
+    The number of transactions that make up this income stream over the report's requested lookback window (`days_requested`). Unlike `transactions`, this is populated for every `scope`.
+    """

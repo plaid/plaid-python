@@ -3,5 +3,5 @@
 import typing
 
 CheckReportWarningCode = typing.Union[
-    typing.Literal["IDENTITY_UNAVAILABLE", "TRANSACTIONS_UNAVAILABLE", "USER_FRAUD_ALERT"], typing.Any
+    typing.Literal["IDENTITY_UNAVAILABLE", "TRANSACTIONS_UNAVAILABLE", "USER_FRAUD_ALERT", "ITEMS_OMITTED"], typing.Any
 ]

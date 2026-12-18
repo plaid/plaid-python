@@ -84,7 +84,7 @@ class RawCreditClient:
             The `audit_copy_token` you would like to update.
 
         report_tokens : typing.Sequence[AssetReportToken]
-            Array of tokens which the specified Audit Copy Token will be updated with. The types of token supported are asset report token and employment report token. There can be at most 1 of each token type in the array.
+            Asset Report tokens used to update the specified Audit Copy Token. You can provide at most one standard (VOA) Asset Report token and one VOE Asset Report token.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -324,7 +324,7 @@ class RawCreditClient:
         self, *, report_tokens: typing.Sequence[str], request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[CreditAuditCopyTokenCreateResponse]:
         """
-        Plaid can create an Audit Copy token of an Asset Report and/or Income Report to share with a participating Government-Sponsored Enterprise (GSE) if you participate in Fannie Mae's Day 1 Certainty™ program or utilize Freddie Mac's Loan Product Advisor® (LPA®) Asset and Income Modeler (AIM). An Audit Copy token contains the same underlying data as the Asset Report and/or Income Report (result of `/credit/payroll_income/get`).
+        Plaid can create an Audit Copy token of an Asset Report to share with a participating Government-Sponsored Enterprise (GSE) if you participate in Fannie Mae's Day 1 Certainty™ program or utilize Freddie Mac's Loan Product Advisor® (LPA®) Asset and Income Modeler (AIM). An Audit Copy token contains the same underlying data as the Asset Report.
 
         Use the `/credit/audit_copy_token/create` endpoint to create an `audit_copy_token` and then pass that token to the GSE who needs access.
 
@@ -3029,7 +3029,7 @@ class AsyncRawCreditClient:
             The `audit_copy_token` you would like to update.
 
         report_tokens : typing.Sequence[AssetReportToken]
-            Array of tokens which the specified Audit Copy Token will be updated with. The types of token supported are asset report token and employment report token. There can be at most 1 of each token type in the array.
+            Asset Report tokens used to update the specified Audit Copy Token. You can provide at most one standard (VOA) Asset Report token and one VOE Asset Report token.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -3269,7 +3269,7 @@ class AsyncRawCreditClient:
         self, *, report_tokens: typing.Sequence[str], request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[CreditAuditCopyTokenCreateResponse]:
         """
-        Plaid can create an Audit Copy token of an Asset Report and/or Income Report to share with a participating Government-Sponsored Enterprise (GSE) if you participate in Fannie Mae's Day 1 Certainty™ program or utilize Freddie Mac's Loan Product Advisor® (LPA®) Asset and Income Modeler (AIM). An Audit Copy token contains the same underlying data as the Asset Report and/or Income Report (result of `/credit/payroll_income/get`).
+        Plaid can create an Audit Copy token of an Asset Report to share with a participating Government-Sponsored Enterprise (GSE) if you participate in Fannie Mae's Day 1 Certainty™ program or utilize Freddie Mac's Loan Product Advisor® (LPA®) Asset and Income Modeler (AIM). An Audit Copy token contains the same underlying data as the Asset Report.
 
         Use the `/credit/audit_copy_token/create` endpoint to create an `audit_copy_token` and then pass that token to the GSE who needs access.
 

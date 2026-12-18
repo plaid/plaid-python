@@ -46,9 +46,14 @@ class LinkTokenCreateRequestCraReportParameter(UncheckedBaseModel):
     Indicates that identity match results should be included for all products in the report that contain identity information. Defaults to `false`.
     """
 
+    is_embedded_cra_consent: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Set to `true` to request an Embedded CRA Consent session. Defaults to `false`.
+    """
+
     products: typing.Optional[typing.List[CraReportProduct]] = pydantic.Field(default=None)
     """
-    The Plaid Check products, versions, and options to generate for the report.
+    The Plaid Check products, versions, and options to generate for the report. Required for `cra_prism` and `cra_ultrafico`.
     """
 
     if IS_PYDANTIC_V2:

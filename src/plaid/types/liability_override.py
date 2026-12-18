@@ -16,7 +16,7 @@ from .student_loan_status import StudentLoanStatus
 
 class LiabilityOverride(UncheckedBaseModel):
     """
-    Used to configure Sandbox test data for the Liabilities product
+    Used to configure Sandbox test data for the Liabilities product. Without this object, Sandbox generates liability details for credit accounts and student loans. A `credit` or `student` liability on any other account type is ignored.
     """
 
     type: str = pydantic.Field()

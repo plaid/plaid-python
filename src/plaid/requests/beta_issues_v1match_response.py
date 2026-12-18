@@ -5,6 +5,9 @@ import typing
 import typing_extensions
 from ..types.request_id import RequestId
 from .beta_issues_v1issue import BetaIssuesV1IssueParams
+from .support_api_announcement import SupportApiAnnouncementParams
+from .support_api_incident import SupportApiIncidentParams
+from .support_api_planned_maintenance import SupportApiPlannedMaintenanceParams
 
 
 class BetaIssuesV1MatchResponseParams(typing_extensions.TypedDict):
@@ -14,12 +17,27 @@ class BetaIssuesV1MatchResponseParams(typing_extensions.TypedDict):
 
     item_id: str
     """
-    The identifier of the Item used to match issues.
+    The identifier of the Item used to match support information.
     """
 
     issues: typing.Sequence[BetaIssuesV1IssueParams]
     """
-    Issues matched to the Item. An empty list indicates that no matching issues were found.
+    Known issues matched to the Item. May be empty.
+    """
+
+    incidents: typing.Sequence[SupportApiIncidentParams]
+    """
+    Institution incidents matched to the Item. May be empty.
+    """
+
+    planned_maintenance: typing.Sequence[SupportApiPlannedMaintenanceParams]
+    """
+    Planned maintenance matched to the Item. May be empty.
+    """
+
+    announcements: typing.Sequence[SupportApiAnnouncementParams]
+    """
+    Announcements matched to the Item. May be empty.
     """
 
     request_id: RequestId

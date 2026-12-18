@@ -7,7 +7,7 @@ from ..types.cra_report_scope import CraReportScope
 from ..types.cra_subscription_cadence import CraSubscriptionCadence
 from ..types.cra_subscription_id import CraSubscriptionId
 from ..types.new_user_id import NewUserId
-from .cra_subscription_product_config import CraSubscriptionProductConfigParams
+from .cra_report_product import CraReportProductParams
 
 
 class CraServicingSubscriptionParams(typing_extensions.TypedDict):
@@ -24,7 +24,12 @@ class CraServicingSubscriptionParams(typing_extensions.TypedDict):
     The webhook URL Plaid sends report-update notifications to for this subscription, or null if none is set.
     """
 
-    products: typing.Sequence[CraSubscriptionProductConfigParams]
+    products: typing.Sequence[CraReportProductParams]
     """
     The products this subscription covers, each with the options it is configured with.
+    """
+
+    days_requested: typing_extensions.NotRequired[typing.Optional[int]]
+    """
+    The number of days of history included in each report the subscription generates. Null for subscriptions without a `cadence`.
     """

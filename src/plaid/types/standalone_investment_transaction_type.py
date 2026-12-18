@@ -21,7 +21,7 @@ class StandaloneInvestmentTransactionType(UncheckedBaseModel):
     sell: StandaloneInvestmentTransactionSellType
     cancel: str = pydantic.Field()
     """
-    A cancellation of a pending transaction
+    Not returned. Plaid removes cancellation records before returning investment transactions.
     """
 
     cash: StandaloneInvestmentTransactionCashType

@@ -70,7 +70,7 @@ class BetaIssuesV1IssueParams(typing_extensions.TypedDict):
 
     start_time: typing.Optional[dt.datetime]
     """
-    The time the issue began, or null when it is unknown. Only populated for incidents.
+    The time the issue began, or null when it is unknown.
     """
 
     end_time: typing.Optional[dt.datetime]

@@ -13,7 +13,6 @@ def test_craReport_create() -> None:
         products=[{"product": "cra_base_report", "version": "version"}],
         scope="PLAID_NETWORK",
         decision_stage="PREQUALIFICATION",
-        consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
     )
     verify_request_count(test_id, "POST", "/cra/report/create", None, 1)
 
@@ -31,7 +30,6 @@ def test_craReport_create_throws_bad_request_error() -> None:
             ],
             scope="PLAID_NETWORK",
             decision_stage="PREQUALIFICATION",
-            consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
         )
     assert exc_info.value.status_code == 400
     verify_request_count(test_id, "POST", "/cra/report/create", None, 1)
@@ -50,7 +48,6 @@ def test_craReport_create_throws_unauthorized_error() -> None:
             ],
             scope="PLAID_NETWORK",
             decision_stage="PREQUALIFICATION",
-            consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
         )
     assert exc_info.value.status_code == 401
     verify_request_count(test_id, "POST", "/cra/report/create", None, 1)
@@ -69,7 +66,6 @@ def test_craReport_create_throws_too_many_requests_error() -> None:
             ],
             scope="PLAID_NETWORK",
             decision_stage="PREQUALIFICATION",
-            consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
         )
     assert exc_info.value.status_code == 429
     verify_request_count(test_id, "POST", "/cra/report/create", None, 1)
@@ -88,7 +84,6 @@ def test_craReport_create_throws_internal_server_error() -> None:
             ],
             scope="PLAID_NETWORK",
             decision_stage="PREQUALIFICATION",
-            consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
         )
     assert exc_info.value.status_code == 500
     verify_request_count(test_id, "POST", "/cra/report/create", None, 1)
@@ -107,7 +102,6 @@ def test_craReport_create_throws_client_request_error() -> None:
             ],
             scope="PLAID_NETWORK",
             decision_stage="PREQUALIFICATION",
-            consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
         )
     assert exc_info.value.status_code == 400
     verify_request_count(test_id, "POST", "/cra/report/create", None, 1)
@@ -126,7 +120,6 @@ def test_craReport_create_throws_server_error() -> None:
             ],
             scope="PLAID_NETWORK",
             decision_stage="PREQUALIFICATION",
-            consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
         )
     assert exc_info.value.status_code == 500
     verify_request_count(test_id, "POST", "/cra/report/create", None, 1)
@@ -140,7 +133,6 @@ def test_craReport_get() -> None:
         user_id="user_id",
         products=[{"product": "cra_qualify", "version": "version"}],
         decision_stage="PREQUALIFICATION",
-        consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
     )
     verify_request_count(test_id, "POST", "/cra/report/get", None, 1)
 
@@ -153,7 +145,6 @@ def test_craReport_get_example2() -> None:
         user_id="user_id",
         products=[{"product": "cra_qualify", "version": "version"}],
         decision_stage="PREQUALIFICATION",
-        consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
     )
     verify_request_count(test_id, "POST", "/cra/report/get", None, 1)
 
@@ -170,7 +161,6 @@ def test_craReport_get_throws_bad_request_error() -> None:
                 {"product": "cra_qualify", "version": "version"},
             ],
             decision_stage="PREQUALIFICATION",
-            consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
         )
     assert exc_info.value.status_code == 400
     verify_request_count(test_id, "POST", "/cra/report/get", None, 1)
@@ -188,7 +178,6 @@ def test_craReport_get_throws_unauthorized_error() -> None:
                 {"product": "cra_qualify", "version": "version"},
             ],
             decision_stage="PREQUALIFICATION",
-            consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
         )
     assert exc_info.value.status_code == 401
     verify_request_count(test_id, "POST", "/cra/report/get", None, 1)
@@ -206,7 +195,6 @@ def test_craReport_get_throws_too_many_requests_error() -> None:
                 {"product": "cra_qualify", "version": "version"},
             ],
             decision_stage="PREQUALIFICATION",
-            consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
         )
     assert exc_info.value.status_code == 429
     verify_request_count(test_id, "POST", "/cra/report/get", None, 1)
@@ -224,7 +212,6 @@ def test_craReport_get_throws_internal_server_error() -> None:
                 {"product": "cra_qualify", "version": "version"},
             ],
             decision_stage="PREQUALIFICATION",
-            consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
         )
     assert exc_info.value.status_code == 500
     verify_request_count(test_id, "POST", "/cra/report/get", None, 1)
@@ -242,7 +229,6 @@ def test_craReport_get_throws_client_request_error() -> None:
                 {"product": "cra_qualify", "version": "version"},
             ],
             decision_stage="PREQUALIFICATION",
-            consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
         )
     assert exc_info.value.status_code == 400
     verify_request_count(test_id, "POST", "/cra/report/get", None, 1)
@@ -260,7 +246,6 @@ def test_craReport_get_throws_server_error() -> None:
                 {"product": "cra_qualify", "version": "version"},
             ],
             decision_stage="PREQUALIFICATION",
-            consumer_report_permissible_purpose="ACCOUNT_REVIEW_CREDIT",
         )
     assert exc_info.value.status_code == 500
     verify_request_count(test_id, "POST", "/cra/report/get", None, 1)

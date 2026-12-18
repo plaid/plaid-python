@@ -5,7 +5,7 @@ import typing_extensions
 
 class BusinessVerificationRequestedChecksParams(typing_extensions.TypedDict):
     """
-    The optional checks requested for this business verification.
+    The optional checks selected by the template applied to this business verification. Use these values with the verification and check statuses to interpret result availability.
     """
 
     include_website_analysis: bool

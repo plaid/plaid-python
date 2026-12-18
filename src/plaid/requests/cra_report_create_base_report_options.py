@@ -17,5 +17,5 @@ class CraReportCreateBaseReportOptionsParams(typing_extensions.TypedDict):
 
     exclude_transactions: typing_extensions.NotRequired[typing.Optional[bool]]
     """
-    Exclude transactions from the Base Report. Each account's `transactions` field is returned as an empty array. Insights and other products in the report are not affected.
+    Exclude transactions from the Base Report. Each account's `transactions` field is returned as an empty array. Insights and other products in the report are not affected. Requests that also set `include_investments` to `true` are rejected with an `INVALID_FIELD` error.
     """

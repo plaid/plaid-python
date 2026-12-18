@@ -10,7 +10,7 @@ class AddressParams(typing_extensions.TypedDict):
     """
 
     data: AddressDataParams
-    primary: typing_extensions.NotRequired[bool]
+    primary: bool
     """
     When `true`, identifies the address as the primary address on an account.
     """

@@ -7,6 +7,9 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .beta_issues_v1issue import BetaIssuesV1Issue
 from .request_id import RequestId
+from .support_api_announcement import SupportApiAnnouncement
+from .support_api_incident import SupportApiIncident
+from .support_api_planned_maintenance import SupportApiPlannedMaintenance
 
 
 class BetaIssuesV1MatchResponse(UncheckedBaseModel):
@@ -16,12 +19,27 @@ class BetaIssuesV1MatchResponse(UncheckedBaseModel):
 
     item_id: str = pydantic.Field()
     """
-    The identifier of the Item used to match issues.
+    The identifier of the Item used to match support information.
     """
 
     issues: typing.List[BetaIssuesV1Issue] = pydantic.Field()
     """
-    Issues matched to the Item. An empty list indicates that no matching issues were found.
+    Known issues matched to the Item. May be empty.
+    """
+
+    incidents: typing.List[SupportApiIncident] = pydantic.Field()
+    """
+    Institution incidents matched to the Item. May be empty.
+    """
+
+    planned_maintenance: typing.List[SupportApiPlannedMaintenance] = pydantic.Field()
+    """
+    Planned maintenance matched to the Item. May be empty.
+    """
+
+    announcements: typing.List[SupportApiAnnouncement] = pydantic.Field()
+    """
+    Announcements matched to the Item. May be empty.
     """
 
     request_id: RequestId

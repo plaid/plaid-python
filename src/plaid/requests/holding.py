@@ -78,5 +78,5 @@ class HoldingParams(typing_extensions.TypedDict):
 
     tax_lots: typing.Sequence[HoldingTaxLotParams]
     """
-    Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response.
+    Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. This field is omitted when using plaid-python earlier than 13.0.0.
     """

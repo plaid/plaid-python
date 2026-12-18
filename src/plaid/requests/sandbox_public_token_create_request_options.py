@@ -3,6 +3,7 @@
 import typing
 
 import typing_extensions
+from ..types.products import Products
 from ..types.sandbox_override_password import SandboxOverridePassword
 from ..types.sandbox_override_username import SandboxOverrideUsername
 from .sandbox_public_token_create_request_options_income_verification import (
@@ -33,3 +34,9 @@ class SandboxPublicTokenCreateRequestOptionsParams(typing_extensions.TypedDict):
     ]
     statements: typing_extensions.NotRequired[typing.Optional[SandboxPublicTokenCreateRequestOptionsStatementsParams]]
     income_verification: typing_extensions.NotRequired[SandboxPublicTokenCreateRequestOptionsIncomeVerificationParams]
+    additional_consented_products: typing_extensions.NotRequired[typing.Sequence[Products]]
+    """
+    Additional Plaid products the Item consents to, matching [`additional_consented_products`](https://plaid.com/docs/api/link/#link-token-create-request-additional-consented-products) on `/link/token/create`. If you omit this field, the Item gets the consent a Link session with the same `initial_products` would give, so calling another product's endpoint later can return `ADDITIONAL_CONSENT_REQUIRED`, as it would for an Item created through Link.
+    
+    Applies only when Link would show Data Transparency Messaging for the session.
+    """

@@ -31,6 +31,7 @@ from ..types.entity_watchlist_screening_id import EntityWatchlistScreeningId
 from ..types.entity_watchlist_screening_review import EntityWatchlistScreeningReview
 from ..types.plaid_error import PlaidError
 from ..types.review_comment import ReviewComment
+from ..types.update_watchlist_screening_status import UpdateWatchlistScreeningStatus
 from ..types.watchlist_screening_entity_create_response import WatchlistScreeningEntityCreateResponse
 from ..types.watchlist_screening_entity_get_response import WatchlistScreeningEntityGetResponse
 from ..types.watchlist_screening_entity_history_list_response import WatchlistScreeningEntityHistoryListResponse
@@ -1228,7 +1229,7 @@ class RawWatchlistScreeningEntityClient:
         entity_watchlist_screening_id: EntityWatchlistScreeningId,
         search_terms: typing.Optional[UpdateEntityScreeningRequestSearchTermsParams] = OMIT,
         assignee: typing.Optional[DashboardUserId] = OMIT,
-        status: typing.Optional[WatchlistScreeningStatus] = OMIT,
+        status: typing.Optional[UpdateWatchlistScreeningStatus] = OMIT,
         client_user_id: typing.Optional[ClientUserId] = OMIT,
         reset_fields: typing.Optional[WatchlistScreeningEntityUpdateRequestResettableFieldList] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -1244,7 +1245,7 @@ class RawWatchlistScreeningEntityClient:
 
         assignee : typing.Optional[DashboardUserId]
 
-        status : typing.Optional[WatchlistScreeningStatus]
+        status : typing.Optional[UpdateWatchlistScreeningStatus]
 
         client_user_id : typing.Optional[ClientUserId]
 
@@ -2559,7 +2560,7 @@ class AsyncRawWatchlistScreeningEntityClient:
         entity_watchlist_screening_id: EntityWatchlistScreeningId,
         search_terms: typing.Optional[UpdateEntityScreeningRequestSearchTermsParams] = OMIT,
         assignee: typing.Optional[DashboardUserId] = OMIT,
-        status: typing.Optional[WatchlistScreeningStatus] = OMIT,
+        status: typing.Optional[UpdateWatchlistScreeningStatus] = OMIT,
         client_user_id: typing.Optional[ClientUserId] = OMIT,
         reset_fields: typing.Optional[WatchlistScreeningEntityUpdateRequestResettableFieldList] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -2575,7 +2576,7 @@ class AsyncRawWatchlistScreeningEntityClient:
 
         assignee : typing.Optional[DashboardUserId]
 
-        status : typing.Optional[WatchlistScreeningStatus]
+        status : typing.Optional[UpdateWatchlistScreeningStatus]
 
         client_user_id : typing.Optional[ClientUserId]
 

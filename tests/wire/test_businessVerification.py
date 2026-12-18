@@ -91,6 +91,7 @@ def test_businessVerification_create() -> None:
     test_id = "business_verification.create.0"
     client = get_client(test_id)
     client.business_verification.create(
+        template_id="busvtmp_4FrXJvfQU3zGUR",
         client_user_id="your-db-id-3b24110",
         business={"name": "Acme Corporation", "address": {"street": "123 Main St.", "city": "Pawnee", "country": "US"}},
     )
@@ -103,6 +104,7 @@ def test_businessVerification_create_throws_bad_request_error() -> None:
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
         client.business_verification.create(
+            template_id="x",
             client_user_id="client_user_id",
             business={"name": "name", "address": {"street": "street", "city": "city", "country": "country"}},
         )
@@ -116,6 +118,7 @@ def test_businessVerification_create_throws_unauthorized_error() -> None:
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
         client.business_verification.create(
+            template_id="x",
             client_user_id="client_user_id",
             business={"name": "name", "address": {"street": "street", "city": "city", "country": "country"}},
         )
@@ -129,6 +132,7 @@ def test_businessVerification_create_throws_too_many_requests_error() -> None:
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
         client.business_verification.create(
+            template_id="x",
             client_user_id="client_user_id",
             business={"name": "name", "address": {"street": "street", "city": "city", "country": "country"}},
         )
@@ -142,6 +146,7 @@ def test_businessVerification_create_throws_internal_server_error() -> None:
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
         client.business_verification.create(
+            template_id="x",
             client_user_id="client_user_id",
             business={"name": "name", "address": {"street": "street", "city": "city", "country": "country"}},
         )
@@ -155,6 +160,7 @@ def test_businessVerification_create_throws_client_request_error() -> None:
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
         client.business_verification.create(
+            template_id="x",
             client_user_id="client_user_id",
             business={"name": "name", "address": {"street": "street", "city": "city", "country": "country"}},
         )
@@ -168,6 +174,7 @@ def test_businessVerification_create_throws_server_error() -> None:
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
         client.business_verification.create(
+            template_id="x",
             client_user_id="client_user_id",
             business={"name": "name", "address": {"street": "street", "city": "city", "country": "country"}},
         )

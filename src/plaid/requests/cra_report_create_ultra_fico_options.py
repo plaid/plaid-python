@@ -18,7 +18,7 @@ class CraReportCreateUltraFicoOptionsParams(typing_extensions.TypedDict):
 
     lender_application_id: str
     """
-    Client-generated identifier for the application across FICO systems.
+    Client-generated identifier for the application across FICO systems. Maximum length is 40 bytes.
     """
 
     ultrafico_score_requests: typing.Sequence[CraReportCreateUltraFicoScoreRequestParams]

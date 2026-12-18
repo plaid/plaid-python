@@ -236,7 +236,7 @@ class RawPaymentInitiationClient:
         idempotency_key : WalletTransactionIdempotencyKey
 
         reference : str
-            A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.
+            A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.
 
         amount : typing.Optional[PaymentAmountToRefundParams]
 
@@ -1313,7 +1313,7 @@ class RawPaymentInitiationClient:
         idempotency_key : ConsentPaymentIdempotencyKey
 
         reference : typing.Optional[str]
-            A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them).
+            A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them). Some UK banks accept only the consent's `reference` on payments made under the consent. At those banks, Plaid replaces this value with the consent's `reference` and returns the value it sent as `adjusted_reference` in `/payment_initiation/payment/get` and the `PAYMENT_STATUS_UPDATE` webhook.
             If not provided, Plaid will automatically fall back to the reference from consent. In order to track settlement via Payment Confirmation, each payment must have a unique reference. If the reference provided through the API is not unique, Plaid will adjust it.
             Some institutions may limit the reference to less than 18 characters. If necessary, Plaid will adjust the reference by truncating it to fit the institution's requirements.
             Both the originally provided and automatically adjusted references (if any) can be found in the `reference` and `adjusted_reference` fields, respectively.
@@ -1881,7 +1881,7 @@ class AsyncRawPaymentInitiationClient:
         idempotency_key : WalletTransactionIdempotencyKey
 
         reference : str
-            A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.
+            A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.
 
         amount : typing.Optional[PaymentAmountToRefundParams]
 
@@ -2961,7 +2961,7 @@ class AsyncRawPaymentInitiationClient:
         idempotency_key : ConsentPaymentIdempotencyKey
 
         reference : typing.Optional[str]
-            A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them).
+            A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them). Some UK banks accept only the consent's `reference` on payments made under the consent. At those banks, Plaid replaces this value with the consent's `reference` and returns the value it sent as `adjusted_reference` in `/payment_initiation/payment/get` and the `PAYMENT_STATUS_UPDATE` webhook.
             If not provided, Plaid will automatically fall back to the reference from consent. In order to track settlement via Payment Confirmation, each payment must have a unique reference. If the reference provided through the API is not unique, Plaid will adjust it.
             Some institutions may limit the reference to less than 18 characters. If necessary, Plaid will adjust the reference by truncating it to fit the institution's requirements.
             Both the originally provided and automatically adjusted references (if any) can be found in the `reference` and `adjusted_reference` fields, respectively.

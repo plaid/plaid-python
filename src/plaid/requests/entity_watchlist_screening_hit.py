@@ -12,11 +12,12 @@ from ..types.timestamp_nullable import TimestampNullable
 from ..types.watchlist_screening_hit_status import WatchlistScreeningHitStatus
 from .entity_screening_hit_analysis import EntityScreeningHitAnalysisParams
 from .entity_screening_hit_data import EntityScreeningHitDataParams
+from .screening_hit_adverse_media import ScreeningHitAdverseMediaParams
 
 
 class EntityWatchlistScreeningHitParams(typing_extensions.TypedDict):
     """
-    Data from a government watchlist that has been attached to the screening.
+    Data from a government watchlist or adverse media coverage that has been attached to the screening.
     """
 
     id: EntityWatchlistScreeningHitId
@@ -38,3 +39,4 @@ class EntityWatchlistScreeningHitParams(typing_extensions.TypedDict):
 
     analysis: typing_extensions.NotRequired[EntityScreeningHitAnalysisParams]
     data: typing_extensions.NotRequired[EntityScreeningHitDataParams]
+    adverse_media: typing_extensions.NotRequired[typing.Optional[ScreeningHitAdverseMediaParams]]

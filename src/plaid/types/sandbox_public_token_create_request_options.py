@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .products import Products
 from .sandbox_override_password import SandboxOverridePassword
 from .sandbox_override_username import SandboxOverrideUsername
 from .sandbox_public_token_create_request_options_income_verification import (
@@ -29,6 +30,12 @@ class SandboxPublicTokenCreateRequestOptions(UncheckedBaseModel):
     transactions: typing.Optional[SandboxPublicTokenCreateRequestOptionsTransactions] = None
     statements: typing.Optional[SandboxPublicTokenCreateRequestOptionsStatements] = None
     income_verification: typing.Optional[SandboxPublicTokenCreateRequestOptionsIncomeVerification] = None
+    additional_consented_products: typing.Optional[typing.List[Products]] = pydantic.Field(default=None)
+    """
+    Additional Plaid products the Item consents to, matching [`additional_consented_products`](https://plaid.com/docs/api/link/#link-token-create-request-additional-consented-products) on `/link/token/create`. If you omit this field, the Item gets the consent a Link session with the same `initial_products` would give, so calling another product's endpoint later can return `ADDITIONAL_CONSENT_REQUIRED`, as it would for an Item created through Link.
+    
+    Applies only when Link would show Data Transparency Messaging for the session.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

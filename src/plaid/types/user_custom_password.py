@@ -7,6 +7,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .mfa import Mfa
 from .override_accounts import OverrideAccounts
+from .sandbox_force_product_error import SandboxForceProductError
 
 
 class UserCustomPassword(UncheckedBaseModel):
@@ -67,6 +68,8 @@ class UserCustomPassword(UncheckedBaseModel):
     `"USER_INPUT_TIMEOUT"`
     `"USER_SETUP_REQUIRED"`
     """
+
+    force_product_error: typing.Optional[SandboxForceProductError] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

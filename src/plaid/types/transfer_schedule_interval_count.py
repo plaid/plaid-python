@@ -4,4 +4,5 @@ TransferScheduleIntervalCount = int
 """
 The number of recurring `interval_units` between originations. The recurring interval (before holiday adjustment) is calculated by multiplying `interval_unit` and `interval_count`.
 For example, to schedule a recurring transfer which originates once every two weeks, set `interval_unit` = `week` and `interval_count` = 2.
+For `week`, the maximum is 260; for `month`, the maximum is 60.
 """

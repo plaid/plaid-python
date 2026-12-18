@@ -305,6 +305,28 @@ class CraReportGetResponseProduct_CraUltrafico(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class CraReportGetResponseProduct_CraHomeLendingInsights(UncheckedBaseModel):
+    """
+    Per-product report data, selected by the `product` discriminator.
+    """
+
+    product: typing.Literal["cra_home_lending_insights"] = "cra_home_lending_insights"
+    version: CraProductVersion
+    metadata: typing.Optional[CraReportGetHomeLendingMetadata] = None
+    attributes: typing.Optional[CraReportGetHomeLendingAttributes] = None
+    items: typing.List[CraReportGetHomeLendingItem]
+    errors: typing.List[typing.Optional[PlaidError]]
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 CraReportGetResponseProduct = typing_extensions.Annotated[
     typing.Union[
         CraReportGetResponseProduct_CraQualify,
@@ -319,6 +341,7 @@ CraReportGetResponseProduct = typing_extensions.Annotated[
         CraReportGetResponseProduct_CraIncomeComplete,
         CraReportGetResponseProduct_CraPrism,
         CraReportGetResponseProduct_CraUltrafico,
+        CraReportGetResponseProduct_CraHomeLendingInsights,
     ],
     UnionMetadata(discriminant="product"),
 ]

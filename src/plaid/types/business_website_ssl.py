@@ -10,7 +10,7 @@ from .business_check_boolean_status import BusinessCheckBooleanStatus
 
 class BusinessWebsiteSsl(UncheckedBaseModel):
     """
-    SSL status for the business website.
+    Whether the website's SSL certificate is reported as valid and active. `is_valid` uses `yes` for true, `no` for false, and `no_data` when a result is unavailable. SSL validity does not establish the business's legitimacy.
     """
 
     is_valid: BusinessCheckBooleanStatus

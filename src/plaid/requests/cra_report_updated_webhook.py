@@ -11,7 +11,7 @@ from .credit_product import CreditProductParams
 
 class CraReportUpdatedWebhookParams(typing_extensions.TypedDict):
     """
-    Fired when a subscribed Consumer Report has been updated. Retrieve the updated products by calling the relevant product `/get` endpoint. A single webhook covers all Consumer Report update subscriptions; the `successful_products`/`failed_products` fields indicate which products were updated, and the `scope` field indicates the data the report was computed over.
+    Fired when a subscribed Consumer Report has been updated. For a subscription created with a `cadence`, retrieve the updated products by calling `/cra/report/get` with `decision_stage` set to `SERVICING` and the webhook's `report_id`. For a subscription without a `cadence`, call `/cra/report/get` with the `decision_stage` and `consumer_report_permissible_purpose` that match how you will use the report. A single webhook covers all Consumer Report update subscriptions; the `successful_products`/`failed_products` fields indicate which products were updated, and the `scope` field indicates the data the report was computed over.
     """
 
     webhook_type: str
@@ -36,7 +36,7 @@ class CraReportUpdatedWebhookParams(typing_extensions.TypedDict):
 
     report_id: typing_extensions.NotRequired[typing.Optional[str]]
     """
-    The identifier of the Consumer Report that was updated. Pass this value to the relevant product `/get` endpoint to retrieve the updated report.
+    The identifier of the Consumer Report that was updated. Pass this value as `report_id` to `/cra/report/get` to retrieve the updated report.
     """
 
     scope: CraReportScope

@@ -10,27 +10,34 @@ from .phone_number import PhoneNumberParams
 
 class OwnerParams(typing_extensions.TypedDict):
     """
-    Data returned from the financial institution about the owner or owners of an account. Only the `names` array must be non-empty.
+    Data returned from the financial institution about the owner or owners of an account. `names` is non-empty, except in Base Reports. Any of the lists can be `null` instead of empty in some responses, such as Base Reports and manually entered identities on `/processor/identity/get`.
     """
 
-    names: typing.Sequence[str]
+    names: typing.Optional[typing.Sequence[str]]
     """
     A list of names associated with the account by the financial institution. In the case of a joint account, Plaid will make a best effort to report the names of all account holders.
     
     If an Item contains multiple accounts with different owner names, some institutions will report all names associated with the Item in each account's `names` array.
+    
+    May be `null` in Base Reports if no names are returned.
     """
 
-    phone_numbers: typing.Sequence[PhoneNumberParams]
+    phone_numbers: typing.Optional[typing.Sequence[PhoneNumberParams]]
     """
-    A list of phone numbers associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution.
-    """
-
-    emails: typing.Sequence[EmailParams]
-    """
-    A list of email addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution.
+    A list of phone numbers associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution.
     """
 
-    addresses: typing.Sequence[AddressParams]
+    emails: typing.Optional[typing.Sequence[EmailParams]]
     """
-    Data about the various addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution.
+    A list of email addresses associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution.
+    """
+
+    addresses: typing.Optional[typing.Sequence[AddressParams]]
+    """
+    Data about the various addresses associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution.
+    """
+
+    document_id: typing_extensions.NotRequired[typing.Optional[str]]
+    """
+    Only returned by `/identity/documents/uploads/get`. The `document_id` of the entry in `documents` that this owner information came from, or `null` if it didn't come from an uploaded document.
     """

@@ -29,6 +29,7 @@ IndividualWatchlistCode = typing.Union[
         "TR_FOR",
         "TR_WMD",
         "TR_CMB",
+        "ADVERSE_MEDIA",
     ],
     typing.Any,
 ]

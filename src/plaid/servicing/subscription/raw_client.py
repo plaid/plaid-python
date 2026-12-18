@@ -16,7 +16,7 @@ from ...errors.internal_server_error import InternalServerError
 from ...errors.server_error import ServerError
 from ...errors.too_many_requests_error import TooManyRequestsError
 from ...errors.unauthorized_error import UnauthorizedError
-from ...requests.cra_subscription_product_config import CraSubscriptionProductConfigParams
+from ...requests.cra_report_product import CraReportProductParams
 from ...types.cra_report_scope import CraReportScope
 from ...types.cra_servicing_subscription_create_response import CraServicingSubscriptionCreateResponse
 from ...types.cra_servicing_subscription_delete_response import CraServicingSubscriptionDeleteResponse
@@ -45,9 +45,10 @@ class RawSubscriptionClient:
         *,
         user_id: NewUserId,
         scope: CraReportScope,
-        products: typing.Sequence[CraSubscriptionProductConfigParams],
+        products: typing.Sequence[CraReportProductParams],
         cadence: typing.Optional[CraSubscriptionCadence] = OMIT,
         webhook: typing.Optional[str] = OMIT,
+        days_requested: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CraServicingSubscriptionCreateResponse]:
         """
@@ -59,13 +60,16 @@ class RawSubscriptionClient:
 
         scope : CraReportScope
 
-        products : typing.Sequence[CraSubscriptionProductConfigParams]
-            The products included in this subscription.
+        products : typing.Sequence[CraReportProductParams]
+            The products included in this subscription. `options` are not supported for `cra_base_report` on servicing subscriptions.
 
         cadence : typing.Optional[CraSubscriptionCadence]
 
         webhook : typing.Optional[str]
             The URL to which the webhook should be sent. If provided, this will override the URL set in the dashboard.
+
+        days_requested : typing.Optional[int]
+            The number of days of history to include in each report the subscription generates. Defaults to 184. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Only supported for subscriptions with a `cadence`; must be null or omitted otherwise.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -84,8 +88,9 @@ class RawSubscriptionClient:
                 "cadence": cadence,
                 "webhook": webhook,
                 "products": convert_and_respect_annotation_metadata(
-                    object_=products, annotation=typing.Sequence[CraSubscriptionProductConfigParams], direction="write"
+                    object_=products, annotation=typing.Sequence[CraReportProductParams], direction="write"
                 ),
+                "days_requested": days_requested,
             },
             headers={
                 "content-type": "application/json",
@@ -536,7 +541,8 @@ class RawSubscriptionClient:
         *,
         subscription_id: CraSubscriptionId,
         webhook: typing.Optional[str] = OMIT,
-        products: typing.Optional[typing.Sequence[CraSubscriptionProductConfigParams]] = OMIT,
+        products: typing.Optional[typing.Sequence[CraReportProductParams]] = OMIT,
+        days_requested: typing.Optional[int] = OMIT,
         reset_fields: typing.Optional[CraServicingSubscriptionUpdateRequestResettableFieldList] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CraServicingSubscriptionUpdateResponse]:
@@ -550,8 +556,11 @@ class RawSubscriptionClient:
         webhook : typing.Optional[str]
             The URL to which the webhook should be sent. If provided, this will override the URL set in the dashboard.
 
-        products : typing.Optional[typing.Sequence[CraSubscriptionProductConfigParams]]
-            The products included in this subscription. If provided, this replaces the subscription's entire product list.
+        products : typing.Optional[typing.Sequence[CraReportProductParams]]
+            The products included in this subscription. If provided, this replaces the subscription's entire product list. `options` are not supported for `cra_base_report` on servicing subscriptions.
+
+        days_requested : typing.Optional[int]
+            The number of days of history to include in each report the subscription generates. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Resetting it restores the default of 184. Only supported for subscriptions with a `cadence`; must be null or omitted otherwise.
 
         reset_fields : typing.Optional[CraServicingSubscriptionUpdateRequestResettableFieldList]
 
@@ -570,8 +579,9 @@ class RawSubscriptionClient:
                 "subscription_id": subscription_id,
                 "webhook": webhook,
                 "products": convert_and_respect_annotation_metadata(
-                    object_=products, annotation=typing.Sequence[CraSubscriptionProductConfigParams], direction="write"
+                    object_=products, annotation=typing.Sequence[CraReportProductParams], direction="write"
                 ),
+                "days_requested": days_requested,
                 "reset_fields": reset_fields,
             },
             headers={
@@ -677,9 +687,10 @@ class AsyncRawSubscriptionClient:
         *,
         user_id: NewUserId,
         scope: CraReportScope,
-        products: typing.Sequence[CraSubscriptionProductConfigParams],
+        products: typing.Sequence[CraReportProductParams],
         cadence: typing.Optional[CraSubscriptionCadence] = OMIT,
         webhook: typing.Optional[str] = OMIT,
+        days_requested: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CraServicingSubscriptionCreateResponse]:
         """
@@ -691,13 +702,16 @@ class AsyncRawSubscriptionClient:
 
         scope : CraReportScope
 
-        products : typing.Sequence[CraSubscriptionProductConfigParams]
-            The products included in this subscription.
+        products : typing.Sequence[CraReportProductParams]
+            The products included in this subscription. `options` are not supported for `cra_base_report` on servicing subscriptions.
 
         cadence : typing.Optional[CraSubscriptionCadence]
 
         webhook : typing.Optional[str]
             The URL to which the webhook should be sent. If provided, this will override the URL set in the dashboard.
+
+        days_requested : typing.Optional[int]
+            The number of days of history to include in each report the subscription generates. Defaults to 184. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Only supported for subscriptions with a `cadence`; must be null or omitted otherwise.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -716,8 +730,9 @@ class AsyncRawSubscriptionClient:
                 "cadence": cadence,
                 "webhook": webhook,
                 "products": convert_and_respect_annotation_metadata(
-                    object_=products, annotation=typing.Sequence[CraSubscriptionProductConfigParams], direction="write"
+                    object_=products, annotation=typing.Sequence[CraReportProductParams], direction="write"
                 ),
+                "days_requested": days_requested,
             },
             headers={
                 "content-type": "application/json",
@@ -1168,7 +1183,8 @@ class AsyncRawSubscriptionClient:
         *,
         subscription_id: CraSubscriptionId,
         webhook: typing.Optional[str] = OMIT,
-        products: typing.Optional[typing.Sequence[CraSubscriptionProductConfigParams]] = OMIT,
+        products: typing.Optional[typing.Sequence[CraReportProductParams]] = OMIT,
+        days_requested: typing.Optional[int] = OMIT,
         reset_fields: typing.Optional[CraServicingSubscriptionUpdateRequestResettableFieldList] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CraServicingSubscriptionUpdateResponse]:
@@ -1182,8 +1198,11 @@ class AsyncRawSubscriptionClient:
         webhook : typing.Optional[str]
             The URL to which the webhook should be sent. If provided, this will override the URL set in the dashboard.
 
-        products : typing.Optional[typing.Sequence[CraSubscriptionProductConfigParams]]
-            The products included in this subscription. If provided, this replaces the subscription's entire product list.
+        products : typing.Optional[typing.Sequence[CraReportProductParams]]
+            The products included in this subscription. If provided, this replaces the subscription's entire product list. `options` are not supported for `cra_base_report` on servicing subscriptions.
+
+        days_requested : typing.Optional[int]
+            The number of days of history to include in each report the subscription generates. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Resetting it restores the default of 184. Only supported for subscriptions with a `cadence`; must be null or omitted otherwise.
 
         reset_fields : typing.Optional[CraServicingSubscriptionUpdateRequestResettableFieldList]
 
@@ -1202,8 +1221,9 @@ class AsyncRawSubscriptionClient:
                 "subscription_id": subscription_id,
                 "webhook": webhook,
                 "products": convert_and_respect_annotation_metadata(
-                    object_=products, annotation=typing.Sequence[CraSubscriptionProductConfigParams], direction="write"
+                    object_=products, annotation=typing.Sequence[CraReportProductParams], direction="write"
                 ),
+                "days_requested": days_requested,
                 "reset_fields": reset_fields,
             },
             headers={

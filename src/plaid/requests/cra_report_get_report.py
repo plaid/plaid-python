@@ -34,9 +34,15 @@ class CraReportGetReportParams(typing_extensions.TypedDict):
 
     scope: CraReportScope
     decision_stage: CraReportDecisionStage
-    consumer_report_permissible_purpose: CraReportGetReportConsumerReportPermissiblePurpose
+    consumer_report_permissible_purpose: typing_extensions.NotRequired[
+        CraReportGetReportConsumerReportPermissiblePurpose
+    ]
     """
     Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the `decision_stage`.
+    
+    `ACCOUNT_REVIEW_CREDIT`: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).
+    
+    `ACCOUNT_REVIEW_NON_CREDIT`: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).
     
     `EXTENSION_OF_CREDIT`: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).
     
@@ -51,6 +57,8 @@ class CraReportGetReportParams(typing_extensions.TypedDict):
     `ELIGIBILITY_FOR_GOVT_BENEFITS`: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).
     
     `INSURANCE_UNDERWRITING`: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).
+    
+    `SECONDARY_INVESTOR`: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).
     """
 
     products: typing.Sequence[CraReportGetResponseProductParams]

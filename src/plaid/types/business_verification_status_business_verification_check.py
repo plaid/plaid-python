@@ -3,5 +3,14 @@
 import typing
 
 BusinessVerificationStatusBusinessVerificationCheck = typing.Union[
-    typing.Literal["active", "success", "failed"], typing.Any
+    typing.Literal[
+        "waiting_for_prerequisite",
+        "active",
+        "success",
+        "failed",
+        "not_applicable",
+        "manually_approved",
+        "manually_rejected",
+    ],
+    typing.Any,
 ]

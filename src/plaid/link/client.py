@@ -106,6 +106,7 @@ class LinkClient:
         cra_enabled: typing.Optional[bool] = OMIT,
         identity: typing.Optional[LinkTokenCreateIdentityParams] = OMIT,
         financekit_supported: typing.Optional[bool] = OMIT,
+        native_passkey_supported: typing.Optional[bool] = OMIT,
         enable_multi_item_link: typing.Optional[bool] = OMIT,
         user_token: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -278,6 +279,9 @@ class LinkClient:
         financekit_supported : typing.Optional[bool]
             If `true`, indicates that client supports linking FinanceKit / AppleCard items. Defaults to `false`.
 
+        native_passkey_supported : typing.Optional[bool]
+            Whether the app build opening this Link token may use native passkey sign-in and creation. On iOS, set `true` only for builds whose Associated Domains entitlement includes `webcredentials:plaid.com`; omitted or `null` means `false`. On Android, omitted or `null` means native passkeys are on for apps whose package and signing certificate are registered with Plaid; set `false` to turn them off.
+
         enable_multi_item_link : typing.Optional[bool]
             If `true`, enable linking multiple items in the same Link session. Defaults to `false`.
 
@@ -352,6 +356,7 @@ class LinkClient:
             cra_enabled=cra_enabled,
             identity=identity,
             financekit_supported=financekit_supported,
+            native_passkey_supported=native_passkey_supported,
             enable_multi_item_link=enable_multi_item_link,
             user_token=user_token,
             request_options=request_options,
@@ -498,6 +503,7 @@ class AsyncLinkClient:
         cra_enabled: typing.Optional[bool] = OMIT,
         identity: typing.Optional[LinkTokenCreateIdentityParams] = OMIT,
         financekit_supported: typing.Optional[bool] = OMIT,
+        native_passkey_supported: typing.Optional[bool] = OMIT,
         enable_multi_item_link: typing.Optional[bool] = OMIT,
         user_token: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -670,6 +676,9 @@ class AsyncLinkClient:
         financekit_supported : typing.Optional[bool]
             If `true`, indicates that client supports linking FinanceKit / AppleCard items. Defaults to `false`.
 
+        native_passkey_supported : typing.Optional[bool]
+            Whether the app build opening this Link token may use native passkey sign-in and creation. On iOS, set `true` only for builds whose Associated Domains entitlement includes `webcredentials:plaid.com`; omitted or `null` means `false`. On Android, omitted or `null` means native passkeys are on for apps whose package and signing certificate are registered with Plaid; set `false` to turn them off.
+
         enable_multi_item_link : typing.Optional[bool]
             If `true`, enable linking multiple items in the same Link session. Defaults to `false`.
 
@@ -752,6 +761,7 @@ class AsyncLinkClient:
             cra_enabled=cra_enabled,
             identity=identity,
             financekit_supported=financekit_supported,
+            native_passkey_supported=native_passkey_supported,
             enable_multi_item_link=enable_multi_item_link,
             user_token=user_token,
             request_options=request_options,

@@ -32,10 +32,10 @@ class LiabilitiesObjectParams(typing_extensions.TypedDict):
 
     loan: typing_extensions.NotRequired[typing.Optional[typing.Sequence[LoanLiabilityParams]]]
     """
-    The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0.
+    The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0.
     """
 
     line_of_credit: typing_extensions.NotRequired[typing.Optional[typing.Sequence[LineOfCreditLiabilityParams]]]
     """
-    The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0.
+    The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0.
     """

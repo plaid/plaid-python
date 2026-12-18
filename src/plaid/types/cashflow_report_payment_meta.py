@@ -19,22 +19,22 @@ class CashflowReportPaymentMeta(UncheckedBaseModel):
 
     ppd_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The ACH PPD ID for the payer.
+    The ACH PPD ID for the payer. This field is not currently populated and is always `null`.
     """
 
     payee: typing.Optional[str] = pydantic.Field(default=None)
     """
-    For transfers, the party that is receiving the transaction.
+    For transfers, the party that is receiving the transaction. This field is not currently populated and is always `null`.
     """
 
     by_order_of: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The party initiating a wire transfer. Will be `null` if the transaction is not a wire transfer.
+    The party initiating a wire transfer. This field is not currently populated and is always `null`.
     """
 
     payer: typing.Optional[str] = pydantic.Field(default=None)
     """
-    For transfers, the party that is paying the transaction.
+    For transfers, the party that is paying the transaction. This field is not currently populated and is always `null`.
     """
 
     payment_method: typing.Optional[str] = pydantic.Field(default=None)
@@ -49,7 +49,7 @@ class CashflowReportPaymentMeta(UncheckedBaseModel):
 
     reason: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The payer-supplied description of the transfer.
+    The payer-supplied description of the transfer. This field is not currently populated and is always `null`.
     """
 
     if IS_PYDANTIC_V2:

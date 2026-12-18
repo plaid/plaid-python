@@ -18,7 +18,7 @@ class AssetReportGetResponse(UncheckedBaseModel):
     report: AssetReport
     warnings: typing.List[Warning] = pydantic.Field()
     """
-    If the Asset Report generation was successful but identity information cannot be returned, this array will contain information about the errors causing identity information to be missing
+    Warnings about data Plaid couldn't retrieve for a report that otherwise generated successfully, such as missing owner, transactions, investments, or Bank Income Insights data.
     """
 
     request_id: RequestId

@@ -2,5 +2,5 @@
 
 TransferReturnRecoverAmount = str
 """
-The amount being recovered (decimal string with two digits of precision e.g. "10.00"). The sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.
+The amount being recovered (decimal string with two digits of precision e.g. "10.00"). If this amount would bring the total recovered past the guaranteed amount of the original transfer, only the remaining amount will be debited.
 """

@@ -13,7 +13,7 @@ class CraReportCreateUltraFicoScoreRequestParams(typing_extensions.TypedDict):
     ultrafico_score_version: CraUltraFicoScoreVersion
     request_correlation_id: typing_extensions.NotRequired[str]
     """
-    Client-generated identifier used to correlate a scoring request with its result.
+    Client-generated identifier used to correlate a scoring request with its result. Nonempty values must be unique within `ultrafico_score_requests`.
     """
 
     fico_scoring_request_id: typing_extensions.NotRequired[str]

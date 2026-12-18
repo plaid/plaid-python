@@ -95,6 +95,8 @@ ProcessorTokenCreateRequestProcessor = typing.Union[
         "anchorage",
         "affina",
         "whop",
+        "coinbase",
+        "upward",
     ],
     typing.Any,
 ]

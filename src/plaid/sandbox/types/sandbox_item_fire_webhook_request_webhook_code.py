@@ -5,6 +5,7 @@ import typing
 SandboxItemFireWebhookRequestWebhookCode = typing.Union[
     typing.Literal[
         "DEFAULT_UPDATE",
+        "HISTORICAL_UPDATE",
         "NEW_ACCOUNTS_AVAILABLE",
         "SMS_MICRODEPOSITS_VERIFICATION",
         "AUTHORIZATION_GRANTED",

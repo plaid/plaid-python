@@ -20,6 +20,7 @@ EntityWatchlistCode = typing.Union[
         "US_TEL",
         "AU_CON",
         "UK_HMC",
+        "ADVERSE_MEDIA",
     ],
     typing.Any,
 ]

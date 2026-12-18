@@ -14,7 +14,7 @@ from .owner import Owner
 
 class CraReportGetHomeLendingAccount(UncheckedBaseModel):
     """
-    An account used to generate `cra_home_lending`, with its owners, identity match scores, and primary account prediction.
+    An account used to generate `cra_home_lending_insights`, with its owners, identity match scores, and primary account prediction.
     """
 
     account_id: str = pydantic.Field()

@@ -14,7 +14,7 @@ class Address(UncheckedBaseModel):
     """
 
     data: AddressData
-    primary: typing.Optional[bool] = pydantic.Field(default=None)
+    primary: bool = pydantic.Field()
     """
     When `true`, identifies the address as the primary address on an account.
     """

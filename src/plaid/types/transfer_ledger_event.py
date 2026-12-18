@@ -60,7 +60,7 @@ class TransferLedgerEvent(UncheckedBaseModel):
 
     type: str = pydantic.Field()
     """
-    The type of ledger event. One of `transfer`, `refund`, `deposit`, `withdrawal`, `distribution`, or `manual_adjustment`.
+    The type of ledger event. One of `transfer`, `refund`, `deposit`, `withdrawal`, `distribution`, `manual_adjustment`, or `reinitiation`. `reinitiation` events come from Plaid reinitiating a returned transfer.
     """
 
     timestamp: dt.datetime = pydantic.Field()

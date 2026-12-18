@@ -105,7 +105,7 @@ class SandboxClient:
         """
         Use the `/sandbox/transactions/create` endpoint to create new transactions for an existing Item. This endpoint can be used to add up to 10 transactions to any Item at a time.
 
-        This endpoint can be used with any Item created in the Sandbox environment. Added transactions persist across subsequent calls to `/transactions/get` and `/transactions/sync`.
+        This endpoint can be used with any Sandbox Item that has Transactions enabled. Added transactions appear in the next `/transactions/sync` response without a call to `/transactions/refresh`, and persist across subsequent calls to `/transactions/get` and `/transactions/sync`.
 
         Each transaction is added to the account named by its `account_id`. When `account_id` is omitted, the transaction is added to the Item's checking account, or, for a custom Sandbox user, to the first depository account listed in its `override_accounts`, or its first account if it has no depository account.
 
@@ -271,6 +271,8 @@ class SandboxClient:
         The `/sandbox/item/fire_webhook` endpoint is used to test that code correctly handles webhooks. This endpoint can trigger the following webhooks:
 
         `DEFAULT_UPDATE`: Webhook to be fired for a given Sandbox Item simulating a default update event for the respective product as specified with the `webhook_type` in the request body. Valid Sandbox `DEFAULT_UPDATE` webhook types include: `AUTH`, `IDENTITY`, `TRANSACTIONS`, `INVESTMENTS_TRANSACTIONS`, `LIABILITIES`, `HOLDINGS`. If the Item does not support the product, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result.
+
+        `HISTORICAL_UPDATE`: Investments webhook to be fired for a given Sandbox Item simulating the completion of a background pull of its investment transaction history. `webhook_type` must be `INVESTMENTS_TRANSACTIONS`, and the webhook reports 0 new and 0 cancelled investment transactions. If the Item does not support Investments, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result.
 
         `NEW_ACCOUNTS_AVAILABLE`: Fired to indicate that a new account is available on the Item and you can launch update mode to request access to it.
 
@@ -750,7 +752,7 @@ class SandboxClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SandboxTransferSimulateResponse:
         """
-        Use the `/sandbox/transfer/simulate` endpoint to simulate a transfer event in the Sandbox environment.  Note that while an event will be simulated and will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, no transactions will actually take place and funds will not move between accounts, even within the Sandbox.
+        Use the `/sandbox/transfer/simulate` endpoint to simulate a transfer event in the Sandbox environment. The event will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user's account will not change, and no transaction will be added to that account.
 
         Parameters
         ----------
@@ -822,7 +824,7 @@ class SandboxClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SandboxTransferRefundSimulateResponse:
         """
-        Use the `/sandbox/transfer/refund/simulate` endpoint to simulate a refund event in the Sandbox environment.  Note that while an event will be simulated and will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, no transactions will actually take place and funds will not move between accounts, even within the Sandbox.
+        Use the `/sandbox/transfer/refund/simulate` endpoint to simulate a refund event in the Sandbox environment. The event will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user's account will not change, and no transaction will be added to that account.
 
         Parameters
         ----------
@@ -1557,7 +1559,7 @@ class SandboxClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SandboxCraServicingSimulateResponse:
         """
-        Use the `/sandbox/cra/servicing/simulate` endpoint to synchronously seed a CRA Servicing report in the Sandbox environment and return a `report_id` that can be fetched via `/cra/check_report/base_report/get` or `/cra/check_report/income_insights/get`. This endpoint also fires a `CRA_REPORT_UPDATED` webhook, mirroring the notification a live subscription would emit.
+        Use the `/sandbox/cra/servicing/simulate` endpoint to simulate a report update for a CRA Servicing subscription in the Sandbox environment. The endpoint seeds a report, returns a `report_id` that can be fetched via `/cra/report/get` with `decision_stage` set to `SERVICING`, and fires a `CRA_REPORT_UPDATED` webhook, mirroring the notification a live subscription would emit.
 
         Parameters
         ----------
@@ -1664,7 +1666,7 @@ class AsyncSandboxClient:
         """
         Use the `/sandbox/transactions/create` endpoint to create new transactions for an existing Item. This endpoint can be used to add up to 10 transactions to any Item at a time.
 
-        This endpoint can be used with any Item created in the Sandbox environment. Added transactions persist across subsequent calls to `/transactions/get` and `/transactions/sync`.
+        This endpoint can be used with any Sandbox Item that has Transactions enabled. Added transactions appear in the next `/transactions/sync` response without a call to `/transactions/refresh`, and persist across subsequent calls to `/transactions/get` and `/transactions/sync`.
 
         Each transaction is added to the account named by its `account_id`. When `account_id` is omitted, the transaction is added to the Item's checking account, or, for a custom Sandbox user, to the first depository account listed in its `override_accounts`, or its first account if it has no depository account.
 
@@ -1853,6 +1855,8 @@ class AsyncSandboxClient:
         The `/sandbox/item/fire_webhook` endpoint is used to test that code correctly handles webhooks. This endpoint can trigger the following webhooks:
 
         `DEFAULT_UPDATE`: Webhook to be fired for a given Sandbox Item simulating a default update event for the respective product as specified with the `webhook_type` in the request body. Valid Sandbox `DEFAULT_UPDATE` webhook types include: `AUTH`, `IDENTITY`, `TRANSACTIONS`, `INVESTMENTS_TRANSACTIONS`, `LIABILITIES`, `HOLDINGS`. If the Item does not support the product, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result.
+
+        `HISTORICAL_UPDATE`: Investments webhook to be fired for a given Sandbox Item simulating the completion of a background pull of its investment transaction history. `webhook_type` must be `INVESTMENTS_TRANSACTIONS`, and the webhook reports 0 new and 0 cancelled investment transactions. If the Item does not support Investments, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result.
 
         `NEW_ACCOUNTS_AVAILABLE`: Fired to indicate that a new account is available on the Item and you can launch update mode to request access to it.
 
@@ -2404,7 +2408,7 @@ class AsyncSandboxClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SandboxTransferSimulateResponse:
         """
-        Use the `/sandbox/transfer/simulate` endpoint to simulate a transfer event in the Sandbox environment.  Note that while an event will be simulated and will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, no transactions will actually take place and funds will not move between accounts, even within the Sandbox.
+        Use the `/sandbox/transfer/simulate` endpoint to simulate a transfer event in the Sandbox environment. The event will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user's account will not change, and no transaction will be added to that account.
 
         Parameters
         ----------
@@ -2484,7 +2488,7 @@ class AsyncSandboxClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SandboxTransferRefundSimulateResponse:
         """
-        Use the `/sandbox/transfer/refund/simulate` endpoint to simulate a refund event in the Sandbox environment.  Note that while an event will be simulated and will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, no transactions will actually take place and funds will not move between accounts, even within the Sandbox.
+        Use the `/sandbox/transfer/refund/simulate` endpoint to simulate a refund event in the Sandbox environment. The event will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user's account will not change, and no transaction will be added to that account.
 
         Parameters
         ----------
@@ -3339,7 +3343,7 @@ class AsyncSandboxClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SandboxCraServicingSimulateResponse:
         """
-        Use the `/sandbox/cra/servicing/simulate` endpoint to synchronously seed a CRA Servicing report in the Sandbox environment and return a `report_id` that can be fetched via `/cra/check_report/base_report/get` or `/cra/check_report/income_insights/get`. This endpoint also fires a `CRA_REPORT_UPDATED` webhook, mirroring the notification a live subscription would emit.
+        Use the `/sandbox/cra/servicing/simulate` endpoint to simulate a report update for a CRA Servicing subscription in the Sandbox environment. The endpoint seeds a report, returns a `report_id` that can be fetched via `/cra/report/get` with `decision_stage` set to `SERVICING`, and fires a `CRA_REPORT_UPDATED` webhook, mirroring the notification a live subscription would emit.
 
         Parameters
         ----------

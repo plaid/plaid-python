@@ -82,7 +82,7 @@ class Transaction(UncheckedBaseModel):
     The URL of an icon associated with the primary personal finance category. The icon will always be a 100×100 pixel PNG file.
     """
 
-    counterparties: typing.Optional[typing.List[TransactionCounterparty]] = pydantic.Field(default=None)
+    counterparties: typing.List[TransactionCounterparty] = pydantic.Field()
     """
     The counterparties present in the transaction. Counterparties, such as the merchant or the financial institution, are extracted by Plaid from the raw description.
     """

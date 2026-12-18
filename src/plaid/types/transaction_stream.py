@@ -80,7 +80,11 @@ class TransactionStream(UncheckedBaseModel):
     """
 
     status: TransactionStreamStatus
-    personal_finance_category: typing.Optional[PersonalFinanceCategory] = None
+    personal_finance_category: typing.Optional[PersonalFinanceCategory] = pydantic.Field(default=None)
+    """
+    The category of the transaction stream. Plaid maps it from the stream's legacy category instead of predicting it with a model, so `confidence_level` is always `UNKNOWN`. `version` is the taxonomy version of the returned category. If `v2` is requested and the category can't be mapped to the `v2` taxonomy, `version` is `v1`.
+    """
+
     is_user_modified: bool = pydantic.Field()
     """
     As the ability to modify transactions streams has been discontinued, this field will always be `false`.

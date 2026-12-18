@@ -27,6 +27,7 @@ from ..types.dashboard_user_id import DashboardUserId
 from ..types.individual_watchlist_program import IndividualWatchlistProgram
 from ..types.plaid_error import PlaidError
 from ..types.review_comment import ReviewComment
+from ..types.update_watchlist_screening_status import UpdateWatchlistScreeningStatus
 from ..types.watchlist_program_id import WatchlistProgramId
 from ..types.watchlist_screening_hit import WatchlistScreeningHit
 from ..types.watchlist_screening_hit_id import WatchlistScreeningHitId
@@ -1229,7 +1230,7 @@ class RawWatchlistScreeningIndividualClient:
         watchlist_screening_id: WatchlistScreeningIndividualId,
         search_terms: typing.Optional[UpdateIndividualScreeningRequestSearchTermsParams] = OMIT,
         assignee: typing.Optional[DashboardUserId] = OMIT,
-        status: typing.Optional[WatchlistScreeningStatus] = OMIT,
+        status: typing.Optional[UpdateWatchlistScreeningStatus] = OMIT,
         client_user_id: typing.Optional[ClientUserId] = OMIT,
         reset_fields: typing.Optional[WatchlistScreeningIndividualUpdateRequestResettableFieldList] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -1245,7 +1246,7 @@ class RawWatchlistScreeningIndividualClient:
 
         assignee : typing.Optional[DashboardUserId]
 
-        status : typing.Optional[WatchlistScreeningStatus]
+        status : typing.Optional[UpdateWatchlistScreeningStatus]
 
         client_user_id : typing.Optional[ClientUserId]
 
@@ -2557,7 +2558,7 @@ class AsyncRawWatchlistScreeningIndividualClient:
         watchlist_screening_id: WatchlistScreeningIndividualId,
         search_terms: typing.Optional[UpdateIndividualScreeningRequestSearchTermsParams] = OMIT,
         assignee: typing.Optional[DashboardUserId] = OMIT,
-        status: typing.Optional[WatchlistScreeningStatus] = OMIT,
+        status: typing.Optional[UpdateWatchlistScreeningStatus] = OMIT,
         client_user_id: typing.Optional[ClientUserId] = OMIT,
         reset_fields: typing.Optional[WatchlistScreeningIndividualUpdateRequestResettableFieldList] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -2573,7 +2574,7 @@ class AsyncRawWatchlistScreeningIndividualClient:
 
         assignee : typing.Optional[DashboardUserId]
 
-        status : typing.Optional[WatchlistScreeningStatus]
+        status : typing.Optional[UpdateWatchlistScreeningStatus]
 
         client_user_id : typing.Optional[ClientUserId]
 

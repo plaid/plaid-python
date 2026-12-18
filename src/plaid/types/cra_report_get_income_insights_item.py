@@ -33,7 +33,7 @@ class CraReportGetIncomeInsightsItem(UncheckedBaseModel):
 
     accounts: typing.List[CraReportGetIncomeInsightsAccount] = pydantic.Field()
     """
-    The accounts on the Item used to generate the product.
+    The accounts on the Item. Income Insights identifies income streams from `depository` accounts only; accounts of other types, such as investment accounts, are listed but aren't used.
     """
 
     if IS_PYDANTIC_V2:

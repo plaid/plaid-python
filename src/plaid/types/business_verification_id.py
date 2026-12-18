@@ -2,5 +2,5 @@
 
 BusinessVerificationId = str
 """
-ID of the associated business verification.
+ID of the associated business verification. Returned as `id` by `/business_verification/create`; pass this value as `business_verification_id` to `/business_verification/get` to retrieve its current status and results.
 """

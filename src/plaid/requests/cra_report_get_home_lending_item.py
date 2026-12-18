@@ -10,7 +10,7 @@ from .cra_report_get_home_lending_account import CraReportGetHomeLendingAccountP
 
 class CraReportGetHomeLendingItemParams(typing_extensions.TypedDict):
     """
-    An Item used to generate `cra_home_lending`, with each account's owners, identity match scores, and primary account prediction.
+    An Item used to generate `cra_home_lending_insights`, with each account's owners, identity match scores, and primary account prediction.
     """
 
     institution_id: str

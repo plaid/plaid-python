@@ -11,7 +11,7 @@ from .match_summary_code import MatchSummaryCode
 
 class BusinessAddressMatch(UncheckedBaseModel):
     """
-    How the submitted address matched data provider records, and how the provider validated it.
+    How the submitted address matched data provider records, and how the provider validated it. `summary` describes matching the submitted address to business records. `validation` describes standardization and validation against postal records.
     """
 
     summary: MatchSummaryCode

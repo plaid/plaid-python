@@ -2,4 +2,4 @@
 
 import typing
 
-CraReportCreateRequestScope = typing.Union[typing.Literal["PLAID_NETWORK", "CLIENT_USER"], typing.Any]
+CraReportCreateRequestScope = typing.Union[typing.Literal["PLAID_NETWORK", "CLIENT_USER", "ON_US"], typing.Any]

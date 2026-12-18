@@ -11,7 +11,7 @@ from .match_summary_code import MatchSummaryCode
 
 class BusinessTinMatch(UncheckedBaseModel):
     """
-    How the submitted TIN matched IRS records.
+    How the submitted business name and Taxpayer Identification Number (TIN) matched IRS records.
     """
 
     summary: MatchSummaryCode

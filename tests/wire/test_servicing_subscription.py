@@ -11,7 +11,7 @@ def test_servicing_subscription_create() -> None:
     client.servicing.subscription.create(
         user_id="user_id",
         scope="PLAID_NETWORK",
-        products=[{"product": "cra_qualify", "version": "version"}],
+        products=[{"product": "cra_base_report", "version": "version"}],
     )
     verify_request_count(test_id, "POST", "/cra/servicing/subscription/create", None, 1)
 
@@ -25,8 +25,8 @@ def test_servicing_subscription_create_throws_bad_request_error() -> None:
             user_id="user_id",
             scope="PLAID_NETWORK",
             products=[
-                {"product": "cra_qualify", "version": "version"},
-                {"product": "cra_qualify", "version": "version"},
+                {"product": "cra_base_report", "version": "version"},
+                {"product": "cra_base_report", "version": "version"},
             ],
         )
     assert exc_info.value.status_code == 400
@@ -42,8 +42,8 @@ def test_servicing_subscription_create_throws_unauthorized_error() -> None:
             user_id="user_id",
             scope="PLAID_NETWORK",
             products=[
-                {"product": "cra_qualify", "version": "version"},
-                {"product": "cra_qualify", "version": "version"},
+                {"product": "cra_base_report", "version": "version"},
+                {"product": "cra_base_report", "version": "version"},
             ],
         )
     assert exc_info.value.status_code == 401
@@ -59,8 +59,8 @@ def test_servicing_subscription_create_throws_too_many_requests_error() -> None:
             user_id="user_id",
             scope="PLAID_NETWORK",
             products=[
-                {"product": "cra_qualify", "version": "version"},
-                {"product": "cra_qualify", "version": "version"},
+                {"product": "cra_base_report", "version": "version"},
+                {"product": "cra_base_report", "version": "version"},
             ],
         )
     assert exc_info.value.status_code == 429
@@ -76,8 +76,8 @@ def test_servicing_subscription_create_throws_internal_server_error() -> None:
             user_id="user_id",
             scope="PLAID_NETWORK",
             products=[
-                {"product": "cra_qualify", "version": "version"},
-                {"product": "cra_qualify", "version": "version"},
+                {"product": "cra_base_report", "version": "version"},
+                {"product": "cra_base_report", "version": "version"},
             ],
         )
     assert exc_info.value.status_code == 500
@@ -93,8 +93,8 @@ def test_servicing_subscription_create_throws_client_request_error() -> None:
             user_id="user_id",
             scope="PLAID_NETWORK",
             products=[
-                {"product": "cra_qualify", "version": "version"},
-                {"product": "cra_qualify", "version": "version"},
+                {"product": "cra_base_report", "version": "version"},
+                {"product": "cra_base_report", "version": "version"},
             ],
         )
     assert exc_info.value.status_code == 400
@@ -110,8 +110,8 @@ def test_servicing_subscription_create_throws_server_error() -> None:
             user_id="user_id",
             scope="PLAID_NETWORK",
             products=[
-                {"product": "cra_qualify", "version": "version"},
-                {"product": "cra_qualify", "version": "version"},
+                {"product": "cra_base_report", "version": "version"},
+                {"product": "cra_base_report", "version": "version"},
             ],
         )
     assert exc_info.value.status_code == 500

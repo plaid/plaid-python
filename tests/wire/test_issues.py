@@ -168,6 +168,88 @@ def test_issues_list_v1_throws_server_error() -> None:
     verify_request_count(test_id, "POST", "/beta/issues/v1/list", None, 1)
 
 
+def test_issues_get_incidents_v1() -> None:
+    """Test getIncidentsV1 endpoint with WireMock"""
+    test_id = "issues.get_incidents_v1.0"
+    client = get_client(test_id)
+    client.issues.get_incidents_v1(
+        incident_id="incident_id",
+    )
+    verify_request_count(test_id, "POST", "/beta/incidents/v1/get", None, 1)
+
+
+def test_issues_get_incidents_v1_throws_bad_request_error() -> None:
+    """Test getIncidentsV1 endpoint error response (BadRequestError) with WireMock"""
+    test_id = "issues.get_incidents_v1.1"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.issues.get_incidents_v1(
+            incident_id="incident_id",
+        )
+    assert exc_info.value.status_code == 400
+    verify_request_count(test_id, "POST", "/beta/incidents/v1/get", None, 1)
+
+
+def test_issues_get_incidents_v1_throws_unauthorized_error() -> None:
+    """Test getIncidentsV1 endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "issues.get_incidents_v1.2"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.issues.get_incidents_v1(
+            incident_id="incident_id",
+        )
+    assert exc_info.value.status_code == 401
+    verify_request_count(test_id, "POST", "/beta/incidents/v1/get", None, 1)
+
+
+def test_issues_get_incidents_v1_throws_too_many_requests_error() -> None:
+    """Test getIncidentsV1 endpoint error response (TooManyRequestsError) with WireMock"""
+    test_id = "issues.get_incidents_v1.3"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.issues.get_incidents_v1(
+            incident_id="incident_id",
+        )
+    assert exc_info.value.status_code == 429
+    verify_request_count(test_id, "POST", "/beta/incidents/v1/get", None, 1)
+
+
+def test_issues_get_incidents_v1_throws_internal_server_error() -> None:
+    """Test getIncidentsV1 endpoint error response (InternalServerError) with WireMock"""
+    test_id = "issues.get_incidents_v1.4"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.issues.get_incidents_v1(
+            incident_id="incident_id",
+        )
+    assert exc_info.value.status_code == 500
+    verify_request_count(test_id, "POST", "/beta/incidents/v1/get", None, 1)
+
+
+def test_issues_get_incidents_v1_throws_client_request_error() -> None:
+    """Test getIncidentsV1 endpoint error response (ClientRequestError) with WireMock"""
+    test_id = "issues.get_incidents_v1.5"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.issues.get_incidents_v1(
+            incident_id="incident_id",
+        )
+    assert exc_info.value.status_code == 400
+    verify_request_count(test_id, "POST", "/beta/incidents/v1/get", None, 1)
+
+
+def test_issues_get_incidents_v1_throws_server_error() -> None:
+    """Test getIncidentsV1 endpoint error response (ServerError) with WireMock"""
+    test_id = "issues.get_incidents_v1.6"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.issues.get_incidents_v1(
+            incident_id="incident_id",
+        )
+    assert exc_info.value.status_code == 500
+    verify_request_count(test_id, "POST", "/beta/incidents/v1/get", None, 1)
+
+
 def test_issues_match_v1() -> None:
     """Test matchV1 endpoint with WireMock"""
     test_id = "issues.match_v1.0"
@@ -179,9 +261,31 @@ def test_issues_match_v1() -> None:
     verify_request_count(test_id, "POST", "/beta/issues/v1/match", None, 1)
 
 
+def test_issues_match_v1_incident_and_announcement() -> None:
+    """Test matchV1 endpoint (incident-and-announcement example) with WireMock"""
+    test_id = "issues.match_v1.1"
+    client = get_client(test_id)
+    client.issues.match_v1(
+        identifier_type="ITEM_ID",
+        identifier="identifier",
+    )
+    verify_request_count(test_id, "POST", "/beta/issues/v1/match", None, 1)
+
+
+def test_issues_match_v1_planned_maintenance() -> None:
+    """Test matchV1 endpoint (planned-maintenance example) with WireMock"""
+    test_id = "issues.match_v1.2"
+    client = get_client(test_id)
+    client.issues.match_v1(
+        identifier_type="ITEM_ID",
+        identifier="identifier",
+    )
+    verify_request_count(test_id, "POST", "/beta/issues/v1/match", None, 1)
+
+
 def test_issues_match_v1_throws_bad_request_error() -> None:
     """Test matchV1 endpoint error response (BadRequestError) with WireMock"""
-    test_id = "issues.match_v1.1"
+    test_id = "issues.match_v1.3"
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
         client.issues.match_v1(
@@ -194,7 +298,7 @@ def test_issues_match_v1_throws_bad_request_error() -> None:
 
 def test_issues_match_v1_throws_unauthorized_error() -> None:
     """Test matchV1 endpoint error response (UnauthorizedError) with WireMock"""
-    test_id = "issues.match_v1.2"
+    test_id = "issues.match_v1.4"
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
         client.issues.match_v1(
@@ -207,7 +311,7 @@ def test_issues_match_v1_throws_unauthorized_error() -> None:
 
 def test_issues_match_v1_throws_too_many_requests_error() -> None:
     """Test matchV1 endpoint error response (TooManyRequestsError) with WireMock"""
-    test_id = "issues.match_v1.3"
+    test_id = "issues.match_v1.5"
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
         client.issues.match_v1(
@@ -220,7 +324,7 @@ def test_issues_match_v1_throws_too_many_requests_error() -> None:
 
 def test_issues_match_v1_throws_internal_server_error() -> None:
     """Test matchV1 endpoint error response (InternalServerError) with WireMock"""
-    test_id = "issues.match_v1.4"
+    test_id = "issues.match_v1.6"
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
         client.issues.match_v1(
@@ -233,7 +337,7 @@ def test_issues_match_v1_throws_internal_server_error() -> None:
 
 def test_issues_match_v1_throws_client_request_error() -> None:
     """Test matchV1 endpoint error response (ClientRequestError) with WireMock"""
-    test_id = "issues.match_v1.5"
+    test_id = "issues.match_v1.7"
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
         client.issues.match_v1(
@@ -246,7 +350,7 @@ def test_issues_match_v1_throws_client_request_error() -> None:
 
 def test_issues_match_v1_throws_server_error() -> None:
     """Test matchV1 endpoint error response (ServerError) with WireMock"""
-    test_id = "issues.match_v1.6"
+    test_id = "issues.match_v1.8"
     client = get_client(test_id)
     with pytest.raises(ApiError) as exc_info:
         client.issues.match_v1(

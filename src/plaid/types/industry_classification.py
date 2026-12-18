@@ -12,7 +12,7 @@ from .business_standard_industrial_classification_code import BusinessStandardIn
 
 class IndustryClassification(UncheckedBaseModel):
     """
-    A predicted NAICS industry classification. Null when classification was not requested or no prediction is available.
+    A predicted NAICS industry classification, with related MCC and SIC codes describing the business's activities. `null` when classification was not requested or no prediction is available.
     """
 
     code: str = pydantic.Field()
@@ -28,7 +28,7 @@ class IndustryClassification(UncheckedBaseModel):
     confidence: typing.Optional[BusinessIndustryConfidence] = None
     mcc_codes: typing.List[BusinessMerchantCategoryCode] = pydantic.Field()
     """
-    Related Merchant Category Codes. Empty when no codes are available.
+    Merchant Category Codes associated with the predicted industry; the processor-assigned MCC may differ. Empty when no codes are available.
     """
 
     sic_codes: typing.List[BusinessStandardIndustrialClassificationCode] = pydantic.Field()

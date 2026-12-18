@@ -17,7 +17,7 @@ class StandaloneInvestmentTransactionTypeParams(typing_extensions.TypedDict):
     sell: StandaloneInvestmentTransactionSellType
     cancel: str
     """
-    A cancellation of a pending transaction
+    Not returned. Plaid removes cancellation records before returning investment transactions.
     """
 
     cash: StandaloneInvestmentTransactionCashType
