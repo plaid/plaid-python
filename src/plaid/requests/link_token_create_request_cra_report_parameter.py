@@ -44,7 +44,12 @@ class LinkTokenCreateRequestCraReportParameterParams(typing_extensions.TypedDict
     Indicates that identity match results should be included for all products in the report that contain identity information. Defaults to `false`.
     """
 
+    is_embedded_cra_consent: typing_extensions.NotRequired[typing.Optional[bool]]
+    """
+    Set to `true` to request an Embedded CRA Consent session. Defaults to `false`.
+    """
+
     products: typing_extensions.NotRequired[typing.Sequence[CraReportProductParams]]
     """
-    The Plaid Check products, versions, and options to generate for the report.
+    The Plaid Check products, versions, and options to generate for the report. Required for `cra_prism` and `cra_ultrafico`.
     """

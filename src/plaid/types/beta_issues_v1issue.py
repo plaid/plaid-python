@@ -72,7 +72,7 @@ class BetaIssuesV1Issue(UncheckedBaseModel):
 
     start_time: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    The time the issue began, or null when it is unknown. Only populated for incidents.
+    The time the issue began, or null when it is unknown.
     """
 
     end_time: typing.Optional[dt.datetime] = pydantic.Field(default=None)

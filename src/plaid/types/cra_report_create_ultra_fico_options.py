@@ -20,7 +20,7 @@ class CraReportCreateUltraFicoOptions(UncheckedBaseModel):
 
     lender_application_id: str = pydantic.Field()
     """
-    Client-generated identifier for the application across FICO systems.
+    Client-generated identifier for the application across FICO systems. Maximum length is 40 bytes.
     """
 
     ultrafico_score_requests: typing.List[CraReportCreateUltraFicoScoreRequest] = pydantic.Field()

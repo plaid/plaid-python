@@ -43,6 +43,11 @@ class CraReportGetIncomeInsightsStream(UncheckedBaseModel):
     The transactions data for the income stream ordered by ascending date. Only populated when `scope` is `CLIENT_USER`; empty for any other scope.
     """
 
+    transaction_count: int = pydantic.Field()
+    """
+    The number of transactions that make up this income stream over the report's requested lookback window (`days_requested`). Unlike `transactions`, this is populated for every `scope`.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

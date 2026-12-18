@@ -19,7 +19,7 @@ class CraReportCreateBaseReportOptions(UncheckedBaseModel):
 
     exclude_transactions: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Exclude transactions from the Base Report. Each account's `transactions` field is returned as an empty array. Insights and other products in the report are not affected.
+    Exclude transactions from the Base Report. Each account's `transactions` field is returned as an empty array. Insights and other products in the report are not affected. Requests that also set `include_investments` to `true` are rejected with an `INVALID_FIELD` error.
     """
 
     if IS_PYDANTIC_V2:

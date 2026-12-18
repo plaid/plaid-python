@@ -13,7 +13,10 @@ class PartnerEndCustomerAssetsUnderManagement(UncheckedBaseModel):
     """
 
     amount: float
-    iso_currency_code: str
+    iso_currency_code: str = pydantic.Field()
+    """
+    The ISO-4217 currency code. Only `USD` is supported.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

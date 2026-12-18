@@ -6,6 +6,7 @@ LoanAccountSubtype = typing.Union[
     typing.Literal[
         "auto",
         "business",
+        "buy now pay later",
         "commercial",
         "commercial line of credit",
         "construction",

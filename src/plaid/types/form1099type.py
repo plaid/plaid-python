@@ -3,5 +3,6 @@
 import typing
 
 Form1099Type = typing.Union[
-    typing.Literal["FORM_1099_TYPE_UNKNOWN", "FORM_1099_TYPE_MISC", "FORM_1099_TYPE_K"], typing.Any
+    typing.Literal["FORM_1099_TYPE_UNKNOWN", "FORM_1099_TYPE_MISC", "FORM_1099_TYPE_K", "FORM_1099_TYPE_NEC"],
+    typing.Any,
 ]

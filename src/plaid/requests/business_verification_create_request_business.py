@@ -14,7 +14,7 @@ from .request_business_address import RequestBusinessAddressParams
 
 class BusinessVerificationCreateRequestBusinessParams(typing_extensions.TypedDict):
     """
-    Business information provided in the verification request
+    Business information provided in the verification request. Provide the business name and a complete US address, including a valid state or region and five-digit ZIP code. Also provide any of `tin`, `email_address`, `phone_number`, and `website` that the template marks as required. If a required field is missing, the request returns HTTP 400.
     """
 
     name: BusinessName
@@ -25,10 +25,10 @@ class BusinessVerificationCreateRequestBusinessParams(typing_extensions.TypedDic
     email_address: typing_extensions.NotRequired[EmailAddress]
     tin: typing_extensions.NotRequired[typing.Optional[str]]
     """
-    The business's Taxpayer Identification Number (TIN), such as an Employer Identification Number (EIN), as 9 digits. An EIN may include a dash after the first two digits, such as `12-3456789`.
+    The business's Taxpayer Identification Number (TIN), used with the business name to check IRS records. Provide 9 digits. An Employer Identification Number (EIN) may include a dash after the first two digits, such as `12-3456789`.
     """
 
     officers: typing_extensions.NotRequired[typing.Optional[typing.Sequence[BusinessOfficerParams]]]
     """
-    Officers of the business, used to check that the people listed match public records. At most 10.
+    Officers of the business, used to match the submitted names against officer and registered-agent records for the business. Submit at most 10 officers. A single summary is returned for all submitted officer names; individual-officer match results are not returned.
     """

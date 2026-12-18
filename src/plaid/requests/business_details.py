@@ -7,6 +7,7 @@ from ..types.business_entity_type import BusinessEntityType
 from ..types.iso8601date_nullable import Iso8601DateNullable
 from .business_detail_address import BusinessDetailAddressParams
 from .business_detail_officer import BusinessDetailOfficerParams
+from .business_details_website_analysis import BusinessDetailsWebsiteAnalysisParams
 from .business_email_address import BusinessEmailAddressParams
 from .business_industry import BusinessIndustryParams
 from .business_phone_number import BusinessPhoneNumberParams
@@ -17,7 +18,7 @@ from .business_website import BusinessWebsiteParams
 
 class BusinessDetailsParams(typing_extensions.TypedDict):
     """
-    The business the data provider matched, and the records it holds for it. When there is no business search result, for example when only industry classification ran, every scalar is `null` and every list is empty. `incorporation_date` is the date the business was incorporated, or `null` when not available.
+    The business the data provider matched, and the records it holds for it. When there is no business search result, for example when only industry classification or website analysis ran, every scalar is `null` and every list is empty, while `industry` and `website_analysis` still report their results. `incorporation_date` is the date the business was incorporated, or `null` when not available.
     """
 
     name: typing.Optional[str]
@@ -72,3 +73,5 @@ class BusinessDetailsParams(typing_extensions.TypedDict):
     """
     SEC EDGAR registrations the data provider linked to the business.
     """
+
+    website_analysis: typing.Optional[BusinessDetailsWebsiteAnalysisParams]

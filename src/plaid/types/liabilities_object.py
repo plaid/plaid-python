@@ -34,12 +34,12 @@ class LiabilitiesObject(UncheckedBaseModel):
 
     loan: typing.Optional[typing.List[LoanLiability]] = pydantic.Field(default=None)
     """
-    The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0.
+    The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0.
     """
 
     line_of_credit: typing.Optional[typing.List[LineOfCreditLiability]] = pydantic.Field(default=None)
     """
-    The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0.
+    The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0.
     """
 
     if IS_PYDANTIC_V2:

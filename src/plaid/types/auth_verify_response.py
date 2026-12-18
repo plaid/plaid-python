@@ -17,7 +17,7 @@ class AuthVerifyResponse(UncheckedBaseModel):
     request_id: RequestId
     item_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The `item_id` value of the Item created for verification. If numbers data provided is invalid, an Item may not be created.
+    The `item_id` value of the Item created for verification. An Item is created for every successful request, including when `verification_status` is `database_insights_fail`.
     """
 
     verification_status: str = pydantic.Field()

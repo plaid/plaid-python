@@ -14,7 +14,7 @@ from .plaid_error import PlaidError
 
 class CraReportGetHomeLendingResponseProduct(UncheckedBaseModel):
     """
-    Home Lending data returned by `/cra/report/get`.
+    Deprecated. Home Lending Insights data returned by `/cra/report/get` for the legacy product name. Use `cra_home_lending_insights` for new requests.
     """
 
     version: CraProductVersion

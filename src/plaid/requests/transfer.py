@@ -97,7 +97,7 @@ class TransferParams(typing_extensions.TypedDict):
 
     expected_funds_available_date: typing_extensions.NotRequired[typing.Optional[dt.date]]
     """
-    The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer does return before this date, this field will be null. Only applies to debit transfers. This will be of the form YYYY-MM-DD.
+    The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer returns before this date, this field is null, unless Plaid guaranteed the transfer. Only applies to debit transfers. This will be of the form YYYY-MM-DD.
     """
 
     originator_client_id: typing.Optional[str]

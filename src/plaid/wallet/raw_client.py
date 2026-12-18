@@ -18,6 +18,7 @@ from ..errors.server_error import ServerError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..requests.originating_fund_source import OriginatingFundSourceParams
+from ..requests.wallet_payee_verification_create_counterparty import WalletPayeeVerificationCreateCounterpartyParams
 from ..requests.wallet_transaction_amount import WalletTransactionAmountParams
 from ..requests.wallet_transaction_counterparty import WalletTransactionCounterpartyParams
 from ..requests.wallet_transaction_list_request_options import WalletTransactionListRequestOptionsParams
@@ -27,6 +28,9 @@ from ..types.wallet_create_response import WalletCreateResponse
 from ..types.wallet_get_response import WalletGetResponse
 from ..types.wallet_iso_currency_code import WalletIsoCurrencyCode
 from ..types.wallet_list_response import WalletListResponse
+from ..types.wallet_payee_verification_create_response import WalletPayeeVerificationCreateResponse
+from ..types.wallet_payee_verification_get_response import WalletPayeeVerificationGetResponse
+from ..types.wallet_payee_verification_idempotency_key import WalletPayeeVerificationIdempotencyKey
 from ..types.wallet_transaction import WalletTransaction
 from ..types.wallet_transaction_execute_response import WalletTransactionExecuteResponse
 from ..types.wallet_transaction_get_response import WalletTransactionGetResponse
@@ -426,6 +430,7 @@ class RawWalletClient:
         reference: str,
         user_id: typing.Optional[str] = OMIT,
         originating_fund_source: typing.Optional[OriginatingFundSourceParams] = OMIT,
+        payee_verification_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[WalletTransactionExecuteResponse]:
         """
@@ -445,13 +450,16 @@ class RawWalletClient:
         amount : WalletTransactionAmountParams
 
         reference : str
-            A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.
+            A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.
             Ensure that the `reference` field is unique for each transaction.
 
         user_id : typing.Optional[str]
             The `user_id` of the end user the transaction is for, as returned by [`/user/create`](https://plaid.com/docs/api/users/#usercreate). The user must have a `name` and either an email address or a phone number. Required for new integrations.
 
         originating_fund_source : typing.Optional[OriginatingFundSourceParams]
+
+        payee_verification_id : typing.Optional[str]
+            The ID of a payee verification from `/wallet/payee/verification/create`. The payout uses that check's result and does not run another check. Plaid rejects the request if the check is for a different wallet or a different payee account, or if the check's status is `ERROR`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -480,6 +488,7 @@ class RawWalletClient:
                     annotation=typing.Optional[OriginatingFundSourceParams],
                     direction="write",
                 ),
+                "payee_verification_id": payee_verification_id,
             },
             headers={
                 "content-type": "application/json",
@@ -764,6 +773,257 @@ class RawWalletClient:
                     request_options=request_options,
                 )
                 return SyncPager(has_next=_has_next, items=_items, get_next=_get_next, response=_parsed_response)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if 400 <= _response.status_code < 500:
+                raise ClientRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                    status_code=_response.status_code,
+                )
+            if 500 <= _response.status_code < 600:
+                raise ServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                    status_code=_response.status_code,
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def create_payee_verification(
+        self,
+        *,
+        idempotency_key: WalletPayeeVerificationIdempotencyKey,
+        wallet_id: str,
+        counterparty: WalletPayeeVerificationCreateCounterpartyParams,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[WalletPayeeVerificationCreateResponse]:
+        """
+        Check whether the name you have for a payee matches the account holder name at the payee's bank, before you send a payout. Provide the payee's name and either UK account details (account number and sort code) or an IBAN. Plaid runs the check that applies to the account: Confirmation of Payee for UK accounts and Verification of Payee for IBANs.
+
+        The check does not create a payout or move any funds. To use the result for a later payout, pass the returned `payee_verification_id` to `/wallet/transaction/execute`.
+
+        Parameters
+        ----------
+        idempotency_key : WalletPayeeVerificationIdempotencyKey
+
+        wallet_id : str
+            The ID of the e-wallet the payout would be sent from
+
+        counterparty : WalletPayeeVerificationCreateCounterpartyParams
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[WalletPayeeVerificationCreateResponse]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "wallet/payee/verification/create",
+            method="POST",
+            json={
+                "idempotency_key": idempotency_key,
+                "wallet_id": wallet_id,
+                "counterparty": convert_and_respect_annotation_metadata(
+                    object_=counterparty, annotation=WalletPayeeVerificationCreateCounterpartyParams, direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    WalletPayeeVerificationCreateResponse,
+                    construct_type(
+                        type_=WalletPayeeVerificationCreateResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if 400 <= _response.status_code < 500:
+                raise ClientRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                    status_code=_response.status_code,
+                )
+            if 500 <= _response.status_code < 600:
+                raise ServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                    status_code=_response.status_code,
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def get_payee_verification(
+        self, *, payee_verification_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[WalletPayeeVerificationGetResponse]:
+        """
+        Fetch a payee verification that was created with `/wallet/payee/verification/create`. This returns the stored check and does not run a new one.
+
+        Parameters
+        ----------
+        payee_verification_id : str
+            The ID of the payee verification, as returned by `/wallet/payee/verification/create`
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[WalletPayeeVerificationGetResponse]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "wallet/payee/verification/get",
+            method="POST",
+            json={
+                "payee_verification_id": payee_verification_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    WalletPayeeVerificationGetResponse,
+                    construct_type(
+                        type_=WalletPayeeVerificationGetResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
                     headers=dict(_response.headers),
@@ -1233,6 +1493,7 @@ class AsyncRawWalletClient:
         reference: str,
         user_id: typing.Optional[str] = OMIT,
         originating_fund_source: typing.Optional[OriginatingFundSourceParams] = OMIT,
+        payee_verification_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[WalletTransactionExecuteResponse]:
         """
@@ -1252,13 +1513,16 @@ class AsyncRawWalletClient:
         amount : WalletTransactionAmountParams
 
         reference : str
-            A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.
+            A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.
             Ensure that the `reference` field is unique for each transaction.
 
         user_id : typing.Optional[str]
             The `user_id` of the end user the transaction is for, as returned by [`/user/create`](https://plaid.com/docs/api/users/#usercreate). The user must have a `name` and either an email address or a phone number. Required for new integrations.
 
         originating_fund_source : typing.Optional[OriginatingFundSourceParams]
+
+        payee_verification_id : typing.Optional[str]
+            The ID of a payee verification from `/wallet/payee/verification/create`. The payout uses that check's result and does not run another check. Plaid rejects the request if the check is for a different wallet or a different payee account, or if the check's status is `ERROR`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1287,6 +1551,7 @@ class AsyncRawWalletClient:
                     annotation=typing.Optional[OriginatingFundSourceParams],
                     direction="write",
                 ),
+                "payee_verification_id": payee_verification_id,
             },
             headers={
                 "content-type": "application/json",
@@ -1574,6 +1839,257 @@ class AsyncRawWalletClient:
                     )
 
                 return AsyncPager(has_next=_has_next, items=_items, get_next=_get_next, response=_parsed_response)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if 400 <= _response.status_code < 500:
+                raise ClientRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                    status_code=_response.status_code,
+                )
+            if 500 <= _response.status_code < 600:
+                raise ServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                    status_code=_response.status_code,
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def create_payee_verification(
+        self,
+        *,
+        idempotency_key: WalletPayeeVerificationIdempotencyKey,
+        wallet_id: str,
+        counterparty: WalletPayeeVerificationCreateCounterpartyParams,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[WalletPayeeVerificationCreateResponse]:
+        """
+        Check whether the name you have for a payee matches the account holder name at the payee's bank, before you send a payout. Provide the payee's name and either UK account details (account number and sort code) or an IBAN. Plaid runs the check that applies to the account: Confirmation of Payee for UK accounts and Verification of Payee for IBANs.
+
+        The check does not create a payout or move any funds. To use the result for a later payout, pass the returned `payee_verification_id` to `/wallet/transaction/execute`.
+
+        Parameters
+        ----------
+        idempotency_key : WalletPayeeVerificationIdempotencyKey
+
+        wallet_id : str
+            The ID of the e-wallet the payout would be sent from
+
+        counterparty : WalletPayeeVerificationCreateCounterpartyParams
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[WalletPayeeVerificationCreateResponse]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "wallet/payee/verification/create",
+            method="POST",
+            json={
+                "idempotency_key": idempotency_key,
+                "wallet_id": wallet_id,
+                "counterparty": convert_and_respect_annotation_metadata(
+                    object_=counterparty, annotation=WalletPayeeVerificationCreateCounterpartyParams, direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    WalletPayeeVerificationCreateResponse,
+                    construct_type(
+                        type_=WalletPayeeVerificationCreateResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if 400 <= _response.status_code < 500:
+                raise ClientRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                    status_code=_response.status_code,
+                )
+            if 500 <= _response.status_code < 600:
+                raise ServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                    status_code=_response.status_code,
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_payee_verification(
+        self, *, payee_verification_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[WalletPayeeVerificationGetResponse]:
+        """
+        Fetch a payee verification that was created with `/wallet/payee/verification/create`. This returns the stored check and does not run a new one.
+
+        Parameters
+        ----------
+        payee_verification_id : str
+            The ID of the payee verification, as returned by `/wallet/payee/verification/create`
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[WalletPayeeVerificationGetResponse]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "wallet/payee/verification/get",
+            method="POST",
+            json={
+                "payee_verification_id": payee_verification_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    WalletPayeeVerificationGetResponse,
+                    construct_type(
+                        type_=WalletPayeeVerificationGetResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
                     headers=dict(_response.headers),

@@ -528,3 +528,181 @@ def test_wallet_list_transactions_throws_server_error() -> None:
         )
     assert exc_info.value.status_code == 500
     verify_request_count(test_id, "POST", "/wallet/transaction/list", None, 1)
+
+
+def test_wallet_create_payee_verification() -> None:
+    """Test createPayeeVerification endpoint with WireMock"""
+    test_id = "wallet.create_payee_verification.0"
+    client = get_client(test_id)
+    client.wallet.create_payee_verification(
+        idempotency_key="idempotency_key",
+        wallet_id="wallet_id",
+        counterparty={"name": "name", "numbers": {}},
+    )
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/create", None, 1)
+
+
+def test_wallet_create_payee_verification_throws_bad_request_error() -> None:
+    """Test createPayeeVerification endpoint error response (BadRequestError) with WireMock"""
+    test_id = "wallet.create_payee_verification.1"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.wallet.create_payee_verification(
+            idempotency_key="x",
+            wallet_id="x",
+            counterparty={"name": "x", "numbers": {}},
+        )
+    assert exc_info.value.status_code == 400
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/create", None, 1)
+
+
+def test_wallet_create_payee_verification_throws_unauthorized_error() -> None:
+    """Test createPayeeVerification endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "wallet.create_payee_verification.2"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.wallet.create_payee_verification(
+            idempotency_key="x",
+            wallet_id="x",
+            counterparty={"name": "x", "numbers": {}},
+        )
+    assert exc_info.value.status_code == 401
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/create", None, 1)
+
+
+def test_wallet_create_payee_verification_throws_too_many_requests_error() -> None:
+    """Test createPayeeVerification endpoint error response (TooManyRequestsError) with WireMock"""
+    test_id = "wallet.create_payee_verification.3"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.wallet.create_payee_verification(
+            idempotency_key="x",
+            wallet_id="x",
+            counterparty={"name": "x", "numbers": {}},
+        )
+    assert exc_info.value.status_code == 429
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/create", None, 1)
+
+
+def test_wallet_create_payee_verification_throws_internal_server_error() -> None:
+    """Test createPayeeVerification endpoint error response (InternalServerError) with WireMock"""
+    test_id = "wallet.create_payee_verification.4"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.wallet.create_payee_verification(
+            idempotency_key="x",
+            wallet_id="x",
+            counterparty={"name": "x", "numbers": {}},
+        )
+    assert exc_info.value.status_code == 500
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/create", None, 1)
+
+
+def test_wallet_create_payee_verification_throws_client_request_error() -> None:
+    """Test createPayeeVerification endpoint error response (ClientRequestError) with WireMock"""
+    test_id = "wallet.create_payee_verification.5"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.wallet.create_payee_verification(
+            idempotency_key="x",
+            wallet_id="x",
+            counterparty={"name": "x", "numbers": {}},
+        )
+    assert exc_info.value.status_code == 400
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/create", None, 1)
+
+
+def test_wallet_create_payee_verification_throws_server_error() -> None:
+    """Test createPayeeVerification endpoint error response (ServerError) with WireMock"""
+    test_id = "wallet.create_payee_verification.6"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.wallet.create_payee_verification(
+            idempotency_key="x",
+            wallet_id="x",
+            counterparty={"name": "x", "numbers": {}},
+        )
+    assert exc_info.value.status_code == 500
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/create", None, 1)
+
+
+def test_wallet_get_payee_verification() -> None:
+    """Test getPayeeVerification endpoint with WireMock"""
+    test_id = "wallet.get_payee_verification.0"
+    client = get_client(test_id)
+    client.wallet.get_payee_verification(
+        payee_verification_id="payee_verification_id",
+    )
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/get", None, 1)
+
+
+def test_wallet_get_payee_verification_throws_bad_request_error() -> None:
+    """Test getPayeeVerification endpoint error response (BadRequestError) with WireMock"""
+    test_id = "wallet.get_payee_verification.1"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.wallet.get_payee_verification(
+            payee_verification_id="x",
+        )
+    assert exc_info.value.status_code == 400
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/get", None, 1)
+
+
+def test_wallet_get_payee_verification_throws_unauthorized_error() -> None:
+    """Test getPayeeVerification endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "wallet.get_payee_verification.2"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.wallet.get_payee_verification(
+            payee_verification_id="x",
+        )
+    assert exc_info.value.status_code == 401
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/get", None, 1)
+
+
+def test_wallet_get_payee_verification_throws_too_many_requests_error() -> None:
+    """Test getPayeeVerification endpoint error response (TooManyRequestsError) with WireMock"""
+    test_id = "wallet.get_payee_verification.3"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.wallet.get_payee_verification(
+            payee_verification_id="x",
+        )
+    assert exc_info.value.status_code == 429
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/get", None, 1)
+
+
+def test_wallet_get_payee_verification_throws_internal_server_error() -> None:
+    """Test getPayeeVerification endpoint error response (InternalServerError) with WireMock"""
+    test_id = "wallet.get_payee_verification.4"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.wallet.get_payee_verification(
+            payee_verification_id="x",
+        )
+    assert exc_info.value.status_code == 500
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/get", None, 1)
+
+
+def test_wallet_get_payee_verification_throws_client_request_error() -> None:
+    """Test getPayeeVerification endpoint error response (ClientRequestError) with WireMock"""
+    test_id = "wallet.get_payee_verification.5"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.wallet.get_payee_verification(
+            payee_verification_id="x",
+        )
+    assert exc_info.value.status_code == 400
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/get", None, 1)
+
+
+def test_wallet_get_payee_verification_throws_server_error() -> None:
+    """Test getPayeeVerification endpoint error response (ServerError) with WireMock"""
+    test_id = "wallet.get_payee_verification.6"
+    client = get_client(test_id)
+    with pytest.raises(ApiError) as exc_info:
+        client.wallet.get_payee_verification(
+            payee_verification_id="x",
+        )
+    assert exc_info.value.status_code == 500
+    verify_request_count(test_id, "POST", "/wallet/payee/verification/get", None, 1)

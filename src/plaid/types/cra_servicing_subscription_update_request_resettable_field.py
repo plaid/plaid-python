@@ -2,4 +2,6 @@
 
 import typing
 
-CraServicingSubscriptionUpdateRequestResettableField = typing.Union[typing.Literal["webhook"], typing.Any]
+CraServicingSubscriptionUpdateRequestResettableField = typing.Union[
+    typing.Literal["webhook", "days_requested"], typing.Any
+]

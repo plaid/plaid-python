@@ -10,7 +10,7 @@ from .cra_product_version import CraProductVersion
 
 class CraHomeLendingProduct(UncheckedBaseModel):
     """
-    Names the Home Lending product at a given version.
+    Deprecated. Identifies a version of Home Lending Insights by its legacy product name. Use `cra_home_lending_insights`.
     """
 
     version: CraProductVersion

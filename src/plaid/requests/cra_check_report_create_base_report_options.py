@@ -33,7 +33,7 @@ class CraCheckReportCreateBaseReportOptionsParams(typing_extensions.TypedDict):
     
     Omitting this option or setting it to `null` or `false` preserves existing behavior. These values do not override any client configuration that excludes transactions.
     
-    Requests with `exclude_transactions` set to `true` are rejected with an `INVALID_FIELD` error if they also request GSE or Home Lending reports. A Base Report created with this option set to `true` cannot be used to generate those reports later.
+    Requests with `exclude_transactions` set to `true` are rejected with an `INVALID_FIELD` error if they also request GSE or Home Lending reports. A Base Report created with this option set to `true` cannot be used to generate those reports later. Requests that set both `exclude_transactions` and `include_investments` to `true` are also rejected with an `INVALID_FIELD` error.
     """
 
     base_report_version: typing_extensions.NotRequired[typing.Optional[BaseReportVersion]]

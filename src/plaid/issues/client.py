@@ -4,6 +4,7 @@ import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
+from ..types.beta_incidents_v1get_response import BetaIncidentsV1GetResponse
 from ..types.beta_issues_v1get_response import BetaIssuesV1GetResponse
 from ..types.beta_issues_v1list_response import BetaIssuesV1ListResponse
 from ..types.beta_issues_v1match_identifier_type import BetaIssuesV1MatchIdentifierType
@@ -43,7 +44,7 @@ class IssuesClient:
         Parameters
         ----------
         issue_id : str
-            The KI- or INC-prefixed identifier of the issue to retrieve.
+            The KI-prefixed identifier of the known issue to retrieve.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -104,6 +105,41 @@ class IssuesClient:
         _response = self._raw_client.list_v1(institution_id=institution_id, request_options=request_options)
         return _response.data
 
+    def get_incidents_v1(
+        self, *, incident_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> BetaIncidentsV1GetResponse:
+        """
+        Retrieve a customer-visible institution incident by its public identifier. Returns `INVALID_REQUEST` with error code `NOT_FOUND` if the incident does not exist or is not customer-visible.
+
+        Parameters
+        ----------
+        incident_id : str
+            The stable public identifier of the incident to retrieve.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BetaIncidentsV1GetResponse
+            OK
+
+        Examples
+        --------
+        from plaid import Plaid
+
+        client = Plaid(
+            client_id="YOUR_CLIENT_ID",
+            version="2020-09-14",
+            secret="YOUR_SECRET",
+        )
+        client.issues.get_incidents_v1(
+            incident_id="incident_id",
+        )
+        """
+        _response = self._raw_client.get_incidents_v1(incident_id=incident_id, request_options=request_options)
+        return _response.data
+
     def match_v1(
         self,
         *,
@@ -112,7 +148,7 @@ class IssuesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> BetaIssuesV1MatchResponse:
         """
-        Match a Plaid identifier to institution issues that affect it.
+        Match a Plaid identifier to institution issues, incidents, announcements, and planned maintenance that affect it.
 
         Parameters
         ----------
@@ -157,7 +193,7 @@ class IssuesClient:
         Parameters
         ----------
         issue_id : str
-            The KI- or INC-prefixed identifier of the issue to subscribe to.
+            The KI-prefixed identifier of the known issue to subscribe to. Subscriptions to incidents are not currently supported.
 
         webhook : str
             The URL that will receive issue resolution webhooks.
@@ -196,7 +232,7 @@ class IssuesClient:
         Parameters
         ----------
         issue_id : str
-            The customer-visible KI- or INC-prefixed identifier of the issue to unsubscribe from.
+            The customer-visible KI-prefixed identifier of the known issue to unsubscribe from. Subscriptions to incidents are not currently supported.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -368,7 +404,7 @@ class AsyncIssuesClient:
         Parameters
         ----------
         issue_id : str
-            The KI- or INC-prefixed identifier of the issue to retrieve.
+            The KI-prefixed identifier of the known issue to retrieve.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -445,6 +481,49 @@ class AsyncIssuesClient:
         _response = await self._raw_client.list_v1(institution_id=institution_id, request_options=request_options)
         return _response.data
 
+    async def get_incidents_v1(
+        self, *, incident_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> BetaIncidentsV1GetResponse:
+        """
+        Retrieve a customer-visible institution incident by its public identifier. Returns `INVALID_REQUEST` with error code `NOT_FOUND` if the incident does not exist or is not customer-visible.
+
+        Parameters
+        ----------
+        incident_id : str
+            The stable public identifier of the incident to retrieve.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BetaIncidentsV1GetResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from plaid import AsyncPlaid
+
+        client = AsyncPlaid(
+            client_id="YOUR_CLIENT_ID",
+            version="2020-09-14",
+            secret="YOUR_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.issues.get_incidents_v1(
+                incident_id="incident_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_incidents_v1(incident_id=incident_id, request_options=request_options)
+        return _response.data
+
     async def match_v1(
         self,
         *,
@@ -453,7 +532,7 @@ class AsyncIssuesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> BetaIssuesV1MatchResponse:
         """
-        Match a Plaid identifier to institution issues that affect it.
+        Match a Plaid identifier to institution issues, incidents, announcements, and planned maintenance that affect it.
 
         Parameters
         ----------
@@ -506,7 +585,7 @@ class AsyncIssuesClient:
         Parameters
         ----------
         issue_id : str
-            The KI- or INC-prefixed identifier of the issue to subscribe to.
+            The KI-prefixed identifier of the known issue to subscribe to. Subscriptions to incidents are not currently supported.
 
         webhook : str
             The URL that will receive issue resolution webhooks.
@@ -555,7 +634,7 @@ class AsyncIssuesClient:
         Parameters
         ----------
         issue_id : str
-            The customer-visible KI- or INC-prefixed identifier of the issue to unsubscribe from.
+            The customer-visible KI-prefixed identifier of the known issue to unsubscribe from. Subscriptions to incidents are not currently supported.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

@@ -10,11 +10,13 @@ from ..types.client_user_id import ClientUserId
 from ..types.request_id import RequestId
 from ..types.timestamp import Timestamp
 from ..types.timestamp_nullable import TimestampNullable
-from .business_digital_presence_check import BusinessDigitalPresenceCheckParams
 from .business_risk_check import BusinessRiskCheckParams
 from .business_search_terms import BusinessSearchTermsParams
 from .business_verification_check import BusinessVerificationCheckParams
 from .business_verification_requested_checks import BusinessVerificationRequestedChecksParams
+from .business_verification_template_reference import BusinessVerificationTemplateReferenceParams
+from .business_verification_warning import BusinessVerificationWarningParams
+from .business_watchlist_screening_check import BusinessWatchlistScreeningCheckParams
 
 
 class BusinessVerificationCreateResponseParams(typing_extensions.TypedDict):
@@ -23,6 +25,7 @@ class BusinessVerificationCreateResponseParams(typing_extensions.TypedDict):
     """
 
     id: BusinessVerificationId
+    template: BusinessVerificationTemplateReferenceParams
     client_user_id: ClientUserId
     created_at: Timestamp
     completed_at: typing.Optional[TimestampNullable]
@@ -32,6 +35,10 @@ class BusinessVerificationCreateResponseParams(typing_extensions.TypedDict):
     search_terms: BusinessSearchTermsParams
     business_verification: typing.Optional[BusinessVerificationCheckParams]
     risk_check: typing.Optional[BusinessRiskCheckParams]
-    digital_presence_check: typing.Optional[BusinessDigitalPresenceCheckParams]
+    watchlist_screening: typing.Optional[BusinessWatchlistScreeningCheckParams]
     request_id: RequestId
     shareable_url: typing.Optional[BusinessVerificationShareableUrl]
+    warnings: typing.Sequence[BusinessVerificationWarningParams]
+    """
+    Warnings about unavailable or incomplete verification data. An empty array means there are no warnings for this business verification.
+    """

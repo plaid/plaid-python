@@ -13,7 +13,7 @@ class AccountBalanceParams(typing_extensions.TypedDict):
 
     available: typing.Optional[float]
     """
-    The amount of funds available to be withdrawn from the account, as determined by the financial institution.
+    The amount of funds available to be withdrawn from the account, as determined by the financial institution. If an institution reports only one balance, Plaid may return that value as both `available` and `current`.
     
     For `credit`-type accounts, the `available` balance typically equals the `limit` less the `current` balance, less any pending outflows plus any pending inflows.
     
@@ -30,7 +30,7 @@ class AccountBalanceParams(typing_extensions.TypedDict):
 
     current: typing.Optional[float]
     """
-    The total amount of funds in or owed by the account.
+    The total amount of funds in or owed by the account. If an institution reports only one balance, Plaid may return that value as both `available` and `current`.
     
     For `credit`-type accounts, a positive balance indicates the amount owed; a negative amount indicates the lender owing the account holder.
     
@@ -68,5 +68,5 @@ class AccountBalanceParams(typing_extensions.TypedDict):
     """
     Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format (`YYYY-MM-DDTHH:mm:ssZ`) indicating the last time the balance was updated.
     
-    This field is returned only when the institution is `ins_128026` (Capital One) or `ins_136439` (Apple Card).
+    This field is returned only when the institution is `ins_136439` (Apple Card).
     """

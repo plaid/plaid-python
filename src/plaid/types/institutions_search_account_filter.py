@@ -17,6 +17,7 @@ class InstitutionsSearchAccountFilter(UncheckedBaseModel):
     depository: typing.Optional[typing.List[typing.Optional[AccountSubtype]]] = None
     credit: typing.Optional[typing.List[typing.Optional[AccountSubtype]]] = None
     investment: typing.Optional[typing.List[typing.Optional[AccountSubtype]]] = None
+    other: typing.Optional[typing.List[typing.Optional[AccountSubtype]]] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

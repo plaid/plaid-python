@@ -48,9 +48,11 @@ class RawWebhookEventsClient:
 
         To page through events, omit `cursor` on your first request, then pass the previous response's `next_cursor` on each later request. Store `next_cursor` even when `has_more` is `false`, so your next poll returns only newer events.
 
-        Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide.
+        Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide. A request can include up to 100 `item_ids`, and up to 10 values each in `webhook_types` and `webhook_codes`.
 
         Events older than 7 days are not retained. If your cursor or `start_time` is older than that, the request fails with `WEBHOOK_EVENTS_CURSOR_EXPIRED` or `WEBHOOK_EVENTS_START_TIME_OUT_OF_RANGE`.
+
+        If a request takes too long, it fails with `REQUEST_TIMEOUT` (HTTP 504). Retry the request. If it keeps timing out, add `item_ids`, or remove `webhook_types`, `webhook_codes`, and `delivery_statuses` and filter the returned events yourself. You can keep using the same `cursor` when you change filters.
 
         This endpoint is in beta and may change in backwards-incompatible ways. Send feedback to building@plaid.com.
 
@@ -66,13 +68,13 @@ class RawWebhookEventsClient:
             The maximum number of webhook events to return. Fewer events may be returned even when more are available; use `has_more` to determine whether to request another page.
 
         webhook_types : typing.Optional[typing.Sequence[str]]
-            Return only events with these webhook types, for example `ITEM`. Case-sensitive.
+            Return only events with these webhook types, for example `ITEM`. Case-sensitive. Up to 10 values.
 
         webhook_codes : typing.Optional[typing.Sequence[str]]
-            Return only events with these webhook codes, for example `ERROR`. Case-sensitive.
+            Return only events with these webhook codes, for example `ERROR`. Case-sensitive. Up to 10 values.
 
         item_ids : typing.Optional[typing.Sequence[str]]
-            Return only events for these Items.
+            Return only events for these Items. Up to 100 Item IDs.
 
         delivery_statuses : typing.Optional[typing.Sequence[WebhookEventDeliveryStatus]]
             Return only events with these delivery statuses.
@@ -214,9 +216,11 @@ class AsyncRawWebhookEventsClient:
 
         To page through events, omit `cursor` on your first request, then pass the previous response's `next_cursor` on each later request. Store `next_cursor` even when `has_more` is `false`, so your next poll returns only newer events.
 
-        Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide.
+        Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide. A request can include up to 100 `item_ids`, and up to 10 values each in `webhook_types` and `webhook_codes`.
 
         Events older than 7 days are not retained. If your cursor or `start_time` is older than that, the request fails with `WEBHOOK_EVENTS_CURSOR_EXPIRED` or `WEBHOOK_EVENTS_START_TIME_OUT_OF_RANGE`.
+
+        If a request takes too long, it fails with `REQUEST_TIMEOUT` (HTTP 504). Retry the request. If it keeps timing out, add `item_ids`, or remove `webhook_types`, `webhook_codes`, and `delivery_statuses` and filter the returned events yourself. You can keep using the same `cursor` when you change filters.
 
         This endpoint is in beta and may change in backwards-incompatible ways. Send feedback to building@plaid.com.
 
@@ -232,13 +236,13 @@ class AsyncRawWebhookEventsClient:
             The maximum number of webhook events to return. Fewer events may be returned even when more are available; use `has_more` to determine whether to request another page.
 
         webhook_types : typing.Optional[typing.Sequence[str]]
-            Return only events with these webhook types, for example `ITEM`. Case-sensitive.
+            Return only events with these webhook types, for example `ITEM`. Case-sensitive. Up to 10 values.
 
         webhook_codes : typing.Optional[typing.Sequence[str]]
-            Return only events with these webhook codes, for example `ERROR`. Case-sensitive.
+            Return only events with these webhook codes, for example `ERROR`. Case-sensitive. Up to 10 values.
 
         item_ids : typing.Optional[typing.Sequence[str]]
-            Return only events for these Items.
+            Return only events for these Items. Up to 100 Item IDs.
 
         delivery_statuses : typing.Optional[typing.Sequence[WebhookEventDeliveryStatus]]
             Return only events with these delivery statuses.

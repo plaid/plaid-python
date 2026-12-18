@@ -7,6 +7,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .business_detail_address import BusinessDetailAddress
 from .business_detail_officer import BusinessDetailOfficer
+from .business_details_website_analysis import BusinessDetailsWebsiteAnalysis
 from .business_email_address import BusinessEmailAddress
 from .business_entity_type import BusinessEntityType
 from .business_industry import BusinessIndustry
@@ -19,7 +20,7 @@ from .iso8601date_nullable import Iso8601DateNullable
 
 class BusinessDetails(UncheckedBaseModel):
     """
-    The business the data provider matched, and the records it holds for it. When there is no business search result, for example when only industry classification ran, every scalar is `null` and every list is empty. `incorporation_date` is the date the business was incorporated, or `null` when not available.
+    The business the data provider matched, and the records it holds for it. When there is no business search result, for example when only industry classification or website analysis ran, every scalar is `null` and every list is empty, while `industry` and `website_analysis` still report their results. `incorporation_date` is the date the business was incorporated, or `null` when not available.
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
@@ -74,6 +75,8 @@ class BusinessDetails(UncheckedBaseModel):
     """
     SEC EDGAR registrations the data provider linked to the business.
     """
+
+    website_analysis: typing.Optional[BusinessDetailsWebsiteAnalysis] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

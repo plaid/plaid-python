@@ -2,4 +2,6 @@
 
 import typing
 
-LinkTokenCreateRequestCraReportParameterScope = typing.Union[typing.Literal["PLAID_NETWORK", "CLIENT_USER"], typing.Any]
+LinkTokenCreateRequestCraReportParameterScope = typing.Union[
+    typing.Literal["PLAID_NETWORK", "CLIENT_USER", "ON_US"], typing.Any
+]

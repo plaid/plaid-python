@@ -72,7 +72,7 @@ class TransactionParams(typing_extensions.TypedDict):
     This field replaces the `transaction_type` field.
     """
 
-    personal_finance_category: typing_extensions.NotRequired[typing.Optional[PersonalFinanceCategoryParams]]
+    personal_finance_category: typing.Optional[PersonalFinanceCategoryParams]
     business_finance_category: typing_extensions.NotRequired[typing.Optional[BusinessFinanceCategoryParams]]
     transaction_code: typing.Optional[TransactionCode]
     personal_finance_category_icon_url: typing_extensions.NotRequired[str]
@@ -80,7 +80,7 @@ class TransactionParams(typing_extensions.TypedDict):
     The URL of an icon associated with the primary personal finance category. The icon will always be a 100×100 pixel PNG file.
     """
 
-    counterparties: typing_extensions.NotRequired[typing.Sequence[TransactionCounterpartyParams]]
+    counterparties: typing.Sequence[TransactionCounterpartyParams]
     """
     The counterparties present in the transaction. Counterparties, such as the merchant or the financial institution, are extracted by Plaid from the raw description.
     """

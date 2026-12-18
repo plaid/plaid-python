@@ -10,7 +10,7 @@ class CraVerificationIncomeValuesParams(typing_extensions.TypedDict):
 
     gross_income: float
     """
-    Gross Income modeled from trends of observed transactions.
+    Estimated gross income. For `EARNED_INCOME.SALARY` streams, Plaid estimates gross income from net income by adding back estimated income tax, Social Security, Medicare, and estimated 401(k) and health insurance withholdings. For `RETIREMENT.*` streams, Plaid adds back estimated income tax only. For all other income categories, `gross_income` equals `net_income`.
     """
 
     net_income: float

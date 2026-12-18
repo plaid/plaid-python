@@ -7,7 +7,7 @@ import typing_extensions
 
 class TransactionOverrideParams(typing_extensions.TypedDict):
     """
-    Data to populate as test transaction data. If not specified, random transactions will be generated instead.
+    Data to populate as test transaction data. If not specified, Sandbox generates random transactions for `credit` accounts and for `depository` accounts other than `cash management`. `student` loan accounts get disbursement and repayment transactions. Other accounts have no transactions.
     """
 
     date_transacted: dt.date

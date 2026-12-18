@@ -15,7 +15,7 @@ class AuthVerifyResponseParams(typing_extensions.TypedDict):
     request_id: RequestId
     item_id: typing_extensions.NotRequired[typing.Optional[str]]
     """
-    The `item_id` value of the Item created for verification. If numbers data provided is invalid, an Item may not be created.
+    The `item_id` value of the Item created for verification. An Item is created for every successful request, including when `verification_status` is `database_insights_fail`.
     """
 
     verification_status: str

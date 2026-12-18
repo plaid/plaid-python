@@ -31,6 +31,7 @@ from .types.cra_report_create_request_scope import CraReportCreateRequestScope
 from .types.cra_report_get_request_consumer_report_permissible_purpose import (
     CraReportGetRequestConsumerReportPermissiblePurpose,
 )
+from .types.cra_report_get_request_decision_stage import CraReportGetRequestDecisionStage
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -48,7 +49,9 @@ class RawCraReportClient:
         products: typing.Sequence[CraReportProductParams],
         scope: CraReportCreateRequestScope,
         decision_stage: CraReportDecisionStage,
-        consumer_report_permissible_purpose: CraReportCreateRequestConsumerReportPermissiblePurpose,
+        consumer_report_permissible_purpose: typing.Optional[
+            CraReportCreateRequestConsumerReportPermissiblePurpose
+        ] = OMIT,
         client_report_id: typing.Optional[str] = OMIT,
         days_requested: typing.Optional[int] = OMIT,
         days_required: typing.Optional[int] = OMIT,
@@ -67,14 +70,16 @@ class RawCraReportClient:
         user_id : NewUserId
 
         products : typing.Sequence[CraReportProductParams]
-            The Plaid Check products, versions, and options to generate for the report.
+            The Plaid Check products, versions, and options to generate for the report. `cra_base_report`, `cra_home_lending_voa`, `cra_prism`, and `cra_ultrafico` require a `scope` of `CLIENT_USER`.
 
         scope : CraReportCreateRequestScope
             Determines which Items are used to generate the report. `PLAID_NETWORK` uses the Plaid Network view of the user's profile. `CLIENT_USER` uses only the Items linked by this client.
 
         decision_stage : CraReportDecisionStage
 
-        consumer_report_permissible_purpose : CraReportCreateRequestConsumerReportPermissiblePurpose
+        consumer_report_permissible_purpose : typing.Optional[CraReportCreateRequestConsumerReportPermissiblePurpose]
+            Required when the report scope is `PLAID_NETWORK` or `CLIENT_USER`.
+
             Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the `decision_stage`.
 
             `EXTENSION_OF_CREDIT`: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).
@@ -233,9 +238,11 @@ class RawCraReportClient:
         *,
         user_id: NewUserId,
         products: typing.Sequence[CraReportGetRequestProductParams],
-        decision_stage: CraReportDecisionStage,
-        consumer_report_permissible_purpose: CraReportGetRequestConsumerReportPermissiblePurpose,
+        decision_stage: CraReportGetRequestDecisionStage,
         scope: typing.Optional[CraReportScope] = OMIT,
+        consumer_report_permissible_purpose: typing.Optional[
+            CraReportGetRequestConsumerReportPermissiblePurpose
+        ] = OMIT,
         report_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CraReportGetResponse]:
@@ -247,12 +254,43 @@ class RawCraReportClient:
         user_id : NewUserId
 
         products : typing.Sequence[CraReportGetRequestProductParams]
-            The requested products and their versions, e.g. `[{"product":"cra_income_insights","version":"V2"}]`.
+            The requested products and their versions, e.g. `[{"product":"cra_income_insights","version":"V2"}]`. `cra_base_report`, `cra_home_lending_voa`, `cra_prism`, and `cra_ultrafico` require a `scope` of `CLIENT_USER`. `cra_qualify` and `cra_home_lending` require a `scope` of `PLAID_NETWORK`.
 
-        decision_stage : CraReportDecisionStage
+        decision_stage : CraReportGetRequestDecisionStage
+            The stage in the credit or other eligibility decisioning lifecycle for which a given report will be utilized.
 
-        consumer_report_permissible_purpose : CraReportGetRequestConsumerReportPermissiblePurpose
+            Allowable permissible purposes for `PREQUALIFICATION`:
+
+            - `WRITTEN_INSTRUCTION_PREQUALIFICATION`
+
+            Allowable permissible purposes for `DECISIONING`:
+
+            - `ELIGIBILITY_FOR_GOVT_BENEFITS`
+            - `EXTENSION_OF_CREDIT`
+            - `INSURANCE_UNDERWRITING`
+            - `LEGITIMATE_BUSINESS_NEED_OTHER`
+            - `LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING`
+            - `WRITTEN_INSTRUCTION_OTHER`
+
+            Allowable permissible purposes for `SERVICING`:
+
+            - `ACCOUNT_REVIEW_CREDIT`
+            - `ACCOUNT_REVIEW_NON_CREDIT`
+            - `SECONDARY_INVESTOR`
+            - `WRITTEN_INSTRUCTION_OTHER`
+
+            If an incompatible `decision_stage` and `consumer_report_permissible_purpose` pairing is requested, an `INVALID_FIELD` error is returned. If your client isn't yet enabled for a given `decision_stage` on a product, a `DECISION_STAGE_NOT_ENABLED` error is returned instead (contact your Plaid account manager to enable it).
+
+        scope : typing.Optional[CraReportScope]
+
+        consumer_report_permissible_purpose : typing.Optional[CraReportGetRequestConsumerReportPermissiblePurpose]
+            Required when the report scope is `PLAID_NETWORK` or `CLIENT_USER`.
+
             Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the `decision_stage`.
+
+            `ACCOUNT_REVIEW_CREDIT`: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).
+
+            `ACCOUNT_REVIEW_NON_CREDIT`: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).
 
             `EXTENSION_OF_CREDIT`: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).
 
@@ -268,10 +306,10 @@ class RawCraReportClient:
 
             `INSURANCE_UNDERWRITING`: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).
 
-        scope : typing.Optional[CraReportScope]
+            `SECONDARY_INVESTOR`: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).
 
         report_id : typing.Optional[str]
-            A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when `scope` is `CLIENT_USER`. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a `REPORT_NOT_FOUND` error if that data is missing or expired. Omit this field when retrieving a report without a prior `/cra/report/create` or `/link/token/create` request.
+            A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when `scope` is `CLIENT_USER` or `decision_stage` is `SERVICING`; for `SERVICING`, pass the `report_id` from the `CRA_REPORT_UPDATED` webhook. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a `REPORT_NOT_FOUND` error if that data is missing or expired. Omit this field when retrieving a report without a prior `/cra/report/create` or `/link/token/create` request.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -399,7 +437,9 @@ class AsyncRawCraReportClient:
         products: typing.Sequence[CraReportProductParams],
         scope: CraReportCreateRequestScope,
         decision_stage: CraReportDecisionStage,
-        consumer_report_permissible_purpose: CraReportCreateRequestConsumerReportPermissiblePurpose,
+        consumer_report_permissible_purpose: typing.Optional[
+            CraReportCreateRequestConsumerReportPermissiblePurpose
+        ] = OMIT,
         client_report_id: typing.Optional[str] = OMIT,
         days_requested: typing.Optional[int] = OMIT,
         days_required: typing.Optional[int] = OMIT,
@@ -418,14 +458,16 @@ class AsyncRawCraReportClient:
         user_id : NewUserId
 
         products : typing.Sequence[CraReportProductParams]
-            The Plaid Check products, versions, and options to generate for the report.
+            The Plaid Check products, versions, and options to generate for the report. `cra_base_report`, `cra_home_lending_voa`, `cra_prism`, and `cra_ultrafico` require a `scope` of `CLIENT_USER`.
 
         scope : CraReportCreateRequestScope
             Determines which Items are used to generate the report. `PLAID_NETWORK` uses the Plaid Network view of the user's profile. `CLIENT_USER` uses only the Items linked by this client.
 
         decision_stage : CraReportDecisionStage
 
-        consumer_report_permissible_purpose : CraReportCreateRequestConsumerReportPermissiblePurpose
+        consumer_report_permissible_purpose : typing.Optional[CraReportCreateRequestConsumerReportPermissiblePurpose]
+            Required when the report scope is `PLAID_NETWORK` or `CLIENT_USER`.
+
             Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the `decision_stage`.
 
             `EXTENSION_OF_CREDIT`: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).
@@ -584,9 +626,11 @@ class AsyncRawCraReportClient:
         *,
         user_id: NewUserId,
         products: typing.Sequence[CraReportGetRequestProductParams],
-        decision_stage: CraReportDecisionStage,
-        consumer_report_permissible_purpose: CraReportGetRequestConsumerReportPermissiblePurpose,
+        decision_stage: CraReportGetRequestDecisionStage,
         scope: typing.Optional[CraReportScope] = OMIT,
+        consumer_report_permissible_purpose: typing.Optional[
+            CraReportGetRequestConsumerReportPermissiblePurpose
+        ] = OMIT,
         report_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CraReportGetResponse]:
@@ -598,12 +642,43 @@ class AsyncRawCraReportClient:
         user_id : NewUserId
 
         products : typing.Sequence[CraReportGetRequestProductParams]
-            The requested products and their versions, e.g. `[{"product":"cra_income_insights","version":"V2"}]`.
+            The requested products and their versions, e.g. `[{"product":"cra_income_insights","version":"V2"}]`. `cra_base_report`, `cra_home_lending_voa`, `cra_prism`, and `cra_ultrafico` require a `scope` of `CLIENT_USER`. `cra_qualify` and `cra_home_lending` require a `scope` of `PLAID_NETWORK`.
 
-        decision_stage : CraReportDecisionStage
+        decision_stage : CraReportGetRequestDecisionStage
+            The stage in the credit or other eligibility decisioning lifecycle for which a given report will be utilized.
 
-        consumer_report_permissible_purpose : CraReportGetRequestConsumerReportPermissiblePurpose
+            Allowable permissible purposes for `PREQUALIFICATION`:
+
+            - `WRITTEN_INSTRUCTION_PREQUALIFICATION`
+
+            Allowable permissible purposes for `DECISIONING`:
+
+            - `ELIGIBILITY_FOR_GOVT_BENEFITS`
+            - `EXTENSION_OF_CREDIT`
+            - `INSURANCE_UNDERWRITING`
+            - `LEGITIMATE_BUSINESS_NEED_OTHER`
+            - `LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING`
+            - `WRITTEN_INSTRUCTION_OTHER`
+
+            Allowable permissible purposes for `SERVICING`:
+
+            - `ACCOUNT_REVIEW_CREDIT`
+            - `ACCOUNT_REVIEW_NON_CREDIT`
+            - `SECONDARY_INVESTOR`
+            - `WRITTEN_INSTRUCTION_OTHER`
+
+            If an incompatible `decision_stage` and `consumer_report_permissible_purpose` pairing is requested, an `INVALID_FIELD` error is returned. If your client isn't yet enabled for a given `decision_stage` on a product, a `DECISION_STAGE_NOT_ENABLED` error is returned instead (contact your Plaid account manager to enable it).
+
+        scope : typing.Optional[CraReportScope]
+
+        consumer_report_permissible_purpose : typing.Optional[CraReportGetRequestConsumerReportPermissiblePurpose]
+            Required when the report scope is `PLAID_NETWORK` or `CLIENT_USER`.
+
             Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the `decision_stage`.
+
+            `ACCOUNT_REVIEW_CREDIT`: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).
+
+            `ACCOUNT_REVIEW_NON_CREDIT`: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).
 
             `EXTENSION_OF_CREDIT`: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).
 
@@ -619,10 +694,10 @@ class AsyncRawCraReportClient:
 
             `INSURANCE_UNDERWRITING`: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).
 
-        scope : typing.Optional[CraReportScope]
+            `SECONDARY_INVESTOR`: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).
 
         report_id : typing.Optional[str]
-            A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when `scope` is `CLIENT_USER`. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a `REPORT_NOT_FOUND` error if that data is missing or expired. Omit this field when retrieving a report without a prior `/cra/report/create` or `/link/token/create` request.
+            A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when `scope` is `CLIENT_USER` or `decision_stage` is `SERVICING`; for `SERVICING`, pass the `report_id` from the `CRA_REPORT_UPDATED` webhook. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a `REPORT_NOT_FOUND` error if that data is missing or expired. Omit this field when retrieving a report without a prior `/cra/report/create` or `/link/token/create` request.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

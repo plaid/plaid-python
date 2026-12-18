@@ -13,6 +13,7 @@ AccountSubtype = typing.Union[
         "auto",
         "brokerage",
         "business",
+        "buy now pay later",
         "cash isa",
         "cash management",
         "cd",

@@ -54,14 +54,14 @@ class OverrideAccounts(UncheckedBaseModel):
 
     holdings: typing.Optional[typing.List[HoldingsOverride]] = pydantic.Field(default=None)
     """
-    Specify the list of holdings on the account.
+    Specify the list of holdings on the account. Sandbox doesn't generate holdings, so an `investment` account without this field returns none.
     """
 
     investment_transactions: typing.Optional[typing.List[InvestmentsTransactionsOverride]] = pydantic.Field(
         default=None
     )
     """
-    Specify the list of investment transactions on the account.
+    Specify the list of investment transactions on the account. Sandbox doesn't generate investment transactions, so an `investment` account without this field returns none.
     """
 
     identity: typing.Optional[OwnerOverride] = None

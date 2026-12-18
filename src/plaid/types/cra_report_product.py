@@ -243,6 +243,24 @@ class CraReportProduct_CraIncomeComplete(UncheckedBaseModel):
             extra = pydantic.Extra.allow
 
 
+class CraReportProduct_CraHomeLendingInsights(UncheckedBaseModel):
+    """
+    A Plaid Check product and version to generate for the report, with the options that apply to that product, selected by the `product` field.
+    """
+
+    product: typing.Literal["cra_home_lending_insights"] = "cra_home_lending_insights"
+    version: CraProductVersion
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 CraReportProduct = typing_extensions.Annotated[
     typing.Union[
         CraReportProduct_CraBaseReport,
@@ -257,6 +275,7 @@ CraReportProduct = typing_extensions.Annotated[
         CraReportProduct_CraQualify,
         CraReportProduct_CraLendScoreComplete,
         CraReportProduct_CraIncomeComplete,
+        CraReportProduct_CraHomeLendingInsights,
     ],
     UnionMetadata(discriminant="product"),
 ]

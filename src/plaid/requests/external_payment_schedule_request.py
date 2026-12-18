@@ -14,9 +14,7 @@ class ExternalPaymentScheduleRequestParams(typing_extensions.TypedDict):
 
     start_date: dt.date
     """
-    A date in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD). Standing order payments will begin on the first `interval_execution_day` on or after the `start_date`.
-    
-    If the first `interval_execution_day` on or after the start date is also the same day that `/payment_initiation/payment/create` was called, the bank *may* make the first payment on that day, but it is not guaranteed to do so.
+    A date in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD). Standing order payments will begin on the first `interval_execution_day` on or after the `start_date`. The `start_date` must be a future date (UTC).
     """
 
     interval: PaymentScheduleInterval
@@ -32,7 +30,6 @@ class ExternalPaymentScheduleRequestParams(typing_extensions.TypedDict):
     end_date: typing_extensions.NotRequired[typing.Optional[dt.date]]
     """
     A date in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD). Standing order payments will end on the last `interval_execution_day` on or before the `end_date`.
-    If the only `interval_execution_day` between the start date and the end date (inclusive) is also the same day that `/payment_initiation/payment/create` was called, the bank *may* make a payment on that day, but it is not guaranteed to do so.
     """
 
     adjusted_start_date: typing_extensions.NotRequired[typing.Optional[dt.date]]

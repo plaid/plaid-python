@@ -13,10 +13,12 @@ if typing.TYPE_CHECKING:
     from .cra_report_get_request_consumer_report_permissible_purpose import (
         CraReportGetRequestConsumerReportPermissiblePurpose,
     )
+    from .cra_report_get_request_decision_stage import CraReportGetRequestDecisionStage
 _dynamic_imports: typing.Dict[str, str] = {
     "CraReportCreateRequestConsumerReportPermissiblePurpose": ".cra_report_create_request_consumer_report_permissible_purpose",
     "CraReportCreateRequestScope": ".cra_report_create_request_scope",
     "CraReportGetRequestConsumerReportPermissiblePurpose": ".cra_report_get_request_consumer_report_permissible_purpose",
+    "CraReportGetRequestDecisionStage": ".cra_report_get_request_decision_stage",
 }
 
 
@@ -45,4 +47,5 @@ __all__ = [
     "CraReportCreateRequestConsumerReportPermissiblePurpose",
     "CraReportCreateRequestScope",
     "CraReportGetRequestConsumerReportPermissiblePurpose",
+    "CraReportGetRequestDecisionStage",
 ]

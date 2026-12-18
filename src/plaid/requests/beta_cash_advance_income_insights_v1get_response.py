@@ -21,7 +21,7 @@ class BetaCashAdvanceIncomeInsightsV1GetResponseParams(typing_extensions.TypedDi
 
     next_payment_amount: typing.Optional[float]
     """
-    The historical net monthly income of the highest-ranked income stream. `null` if the user has no income streams.
+    The estimated net income of the highest-ranked income stream, normalized to a monthly amount and based on historical transactions. This is not the predicted amount of the single payment on `next_payment_date`. `null` if the user has no income streams.
     """
 
     iso_currency_code: typing.Optional[str]

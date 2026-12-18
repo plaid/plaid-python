@@ -74,6 +74,11 @@ class CraReportGetRequestProduct_CraUltraficoParams(typing_extensions.TypedDict)
     version: CraProductVersion
 
 
+class CraReportGetRequestProduct_CraHomeLendingInsightsParams(typing_extensions.TypedDict):
+    product: typing.Literal["cra_home_lending_insights"]
+    version: CraProductVersion
+
+
 CraReportGetRequestProductParams = typing.Union[
     CraReportGetRequestProduct_CraQualifyParams,
     CraReportGetRequestProduct_CraIncomeInsightsParams,
@@ -87,4 +92,5 @@ CraReportGetRequestProductParams = typing.Union[
     CraReportGetRequestProduct_CraIncomeCompleteParams,
     CraReportGetRequestProduct_CraPrismParams,
     CraReportGetRequestProduct_CraUltraficoParams,
+    CraReportGetRequestProduct_CraHomeLendingInsightsParams,
 ]

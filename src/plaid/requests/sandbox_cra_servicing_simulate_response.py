@@ -13,7 +13,7 @@ class SandboxCraServicingSimulateResponseParams(typing_extensions.TypedDict):
 
     report_id: typing_extensions.NotRequired[typing.Optional[str]]
     """
-    The `cra-report` token for the seeded snapshot. Pin as `report_id` on `/cra/check_report/base_report/get` or `/cra/check_report/income_insights/get`. Omitted when `error_webhook_code` was used.
+    The `cra-report` token for the seeded snapshot. Pass as `report_id` to `/cra/report/get` with `decision_stage` set to `SERVICING`. Omitted when `error_webhook_code` was used.
     """
 
     request_id: RequestId

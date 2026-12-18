@@ -17,22 +17,22 @@ class CashflowReportPaymentMetaParams(typing_extensions.TypedDict):
 
     ppd_id: typing.Optional[str]
     """
-    The ACH PPD ID for the payer.
+    The ACH PPD ID for the payer. This field is not currently populated and is always `null`.
     """
 
     payee: typing.Optional[str]
     """
-    For transfers, the party that is receiving the transaction.
+    For transfers, the party that is receiving the transaction. This field is not currently populated and is always `null`.
     """
 
     by_order_of: typing.Optional[str]
     """
-    The party initiating a wire transfer. Will be `null` if the transaction is not a wire transfer.
+    The party initiating a wire transfer. This field is not currently populated and is always `null`.
     """
 
     payer: typing.Optional[str]
     """
-    For transfers, the party that is paying the transaction.
+    For transfers, the party that is paying the transaction. This field is not currently populated and is always `null`.
     """
 
     payment_method: typing.Optional[str]
@@ -47,5 +47,5 @@ class CashflowReportPaymentMetaParams(typing_extensions.TypedDict):
 
     reason: typing.Optional[str]
     """
-    The payer-supplied description of the transfer.
+    The payer-supplied description of the transfer. This field is not currently populated and is always `null`.
     """

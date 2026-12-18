@@ -123,7 +123,7 @@ def test_transfer_recurring_create_throws_bad_request_error() -> None:
             type="debit",
             network="ach",
             amount="amount",
-            description="description",
+            description="x",
             schedule={
                 "interval_unit": "week",
                 "interval_count": 1,
@@ -148,7 +148,7 @@ def test_transfer_recurring_create_throws_unauthorized_error() -> None:
             type="debit",
             network="ach",
             amount="amount",
-            description="description",
+            description="x",
             schedule={
                 "interval_unit": "week",
                 "interval_count": 1,
@@ -173,7 +173,7 @@ def test_transfer_recurring_create_throws_too_many_requests_error() -> None:
             type="debit",
             network="ach",
             amount="amount",
-            description="description",
+            description="x",
             schedule={
                 "interval_unit": "week",
                 "interval_count": 1,
@@ -198,7 +198,7 @@ def test_transfer_recurring_create_throws_internal_server_error() -> None:
             type="debit",
             network="ach",
             amount="amount",
-            description="description",
+            description="x",
             schedule={
                 "interval_unit": "week",
                 "interval_count": 1,
@@ -223,7 +223,7 @@ def test_transfer_recurring_create_throws_client_request_error() -> None:
             type="debit",
             network="ach",
             amount="amount",
-            description="description",
+            description="x",
             schedule={
                 "interval_unit": "week",
                 "interval_count": 1,
@@ -248,7 +248,7 @@ def test_transfer_recurring_create_throws_server_error() -> None:
             type="debit",
             network="ach",
             amount="amount",
-            description="description",
+            description="x",
             schedule={
                 "interval_unit": "week",
                 "interval_count": 1,

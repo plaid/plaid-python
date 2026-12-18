@@ -5,6 +5,7 @@ import typing
 import typing_extensions
 from .mfa import MfaParams
 from .override_accounts import OverrideAccountsParams
+from .sandbox_force_product_error import SandboxForceProductErrorParams
 
 
 class UserCustomPasswordParams(typing_extensions.TypedDict):
@@ -65,3 +66,5 @@ class UserCustomPasswordParams(typing_extensions.TypedDict):
     `"USER_INPUT_TIMEOUT"`
     `"USER_SETUP_REQUIRED"`
     """
+
+    force_product_error: typing_extensions.NotRequired[SandboxForceProductErrorParams]

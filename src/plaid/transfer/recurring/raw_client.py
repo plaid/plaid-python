@@ -200,7 +200,7 @@ class RawRecurringClient:
         amount : TransferAmount
 
         description : str
-            The description of the recurring transfer.
+            The description of the recurring transfer. Maximum of 15 characters.
 
         schedule : TransferRecurringScheduleParams
 
@@ -779,7 +779,7 @@ class AsyncRawRecurringClient:
         amount : TransferAmount
 
         description : str
-            The description of the recurring transfer.
+            The description of the recurring transfer. Maximum of 15 characters.
 
         schedule : TransferRecurringScheduleParams
 

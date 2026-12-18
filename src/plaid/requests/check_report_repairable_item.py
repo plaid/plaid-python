@@ -18,6 +18,21 @@ class CheckReportRepairableItemParams(typing_extensions.TypedDict):
     The particular error code. Safe for programmatic use.
     """
 
+    error_code_reason: typing_extensions.NotRequired[typing.Optional[str]]
+    """
+    The specific reason for the error code. Currently, reasons are only supported for OAuth-based item errors and expired Sandbox Items; the field is omitted otherwise. Safe for programmatic use.
+    
+    Possible values:
+    
+    `OAUTH_INVALID_TOKEN`: The user's OAuth connection to this institution has been invalidated.
+    
+    `OAUTH_CONSENT_EXPIRED`: The user's access consent for this OAuth connection to this institution has expired.
+    
+    `OAUTH_USER_REVOKED`: The user's OAuth connection to this institution is invalid because the user revoked their connection.
+    
+    `SANDBOX_ITEM_EXPIRED`: The Sandbox Item reached the end of its 30-day lifetime. Sandbox only.
+    """
+
     error_message: str
     """
     A developer-friendly representation of the error code. This may change over time and is not safe for programmatic use.
@@ -26,6 +41,16 @@ class CheckReportRepairableItemParams(typing_extensions.TypedDict):
     display_message: typing.Optional[str]
     """
     A user-friendly representation of the error code. `null` if the error is not related to user action.
+    """
+
+    documentation_url: typing_extensions.NotRequired[str]
+    """
+    The URL of a Plaid documentation page with more information about the error
+    """
+
+    suggested_action: typing_extensions.NotRequired[typing.Optional[str]]
+    """
+    Suggested steps for resolving the error
     """
 
     item_id: ItemId

@@ -47,7 +47,7 @@ class Security(UncheckedBaseModel):
 
     proxy_security_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security.
+    In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security. The proxy is an automated prediction and is not guaranteed to match this security.
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)

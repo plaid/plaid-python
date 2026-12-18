@@ -80,7 +80,7 @@ class Holding(UncheckedBaseModel):
 
     tax_lots: typing.List[HoldingTaxLot] = pydantic.Field()
     """
-    Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response.
+    Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. This field is omitted when using plaid-python earlier than 13.0.0.
     """
 
     if IS_PYDANTIC_V2:

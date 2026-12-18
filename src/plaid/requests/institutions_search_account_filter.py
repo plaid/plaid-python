@@ -15,3 +15,4 @@ class InstitutionsSearchAccountFilterParams(typing_extensions.TypedDict):
     depository: typing_extensions.NotRequired[typing.Sequence[typing.Optional[AccountSubtype]]]
     credit: typing_extensions.NotRequired[typing.Sequence[typing.Optional[AccountSubtype]]]
     investment: typing_extensions.NotRequired[typing.Sequence[typing.Optional[AccountSubtype]]]
+    other: typing_extensions.NotRequired[typing.Sequence[typing.Optional[AccountSubtype]]]

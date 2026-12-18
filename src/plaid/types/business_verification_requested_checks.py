@@ -9,7 +9,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 
 class BusinessVerificationRequestedChecks(UncheckedBaseModel):
     """
-    The optional checks requested for this business verification.
+    The optional checks selected by the template applied to this business verification. Use these values with the verification and check statuses to interpret result availability.
     """
 
     include_website_analysis: bool = pydantic.Field()

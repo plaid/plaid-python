@@ -12,7 +12,7 @@ from .plaid_error import PlaidErrorParams
 
 class CraReportGetHomeLendingResponseProductParams(typing_extensions.TypedDict):
     """
-    Home Lending data returned by `/cra/report/get`.
+    Deprecated. Home Lending Insights data returned by `/cra/report/get` for the legacy product name. Use `cra_home_lending_insights` for new requests.
     """
 
     version: CraProductVersion

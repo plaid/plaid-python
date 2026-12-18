@@ -13,7 +13,7 @@ class IdentityDocumentUploadRiskInsightsParams(typing_extensions.TypedDict):
     """
 
     risk_summary: typing_extensions.NotRequired[IdentityDocumentUploadRiskSummaryParams]
-    risk_signals: typing_extensions.NotRequired[typing.Sequence[IdentityDocumentUploadRiskSignalParams]]
+    risk_signals: typing.Optional[typing.Sequence[IdentityDocumentUploadRiskSignalParams]]
     """
     An array of risk signals.
     """

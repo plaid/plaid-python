@@ -9,7 +9,7 @@ from ..types.match_summary_code import MatchSummaryCode
 
 class BusinessTinMatchParams(typing_extensions.TypedDict):
     """
-    How the submitted TIN matched IRS records.
+    How the submitted business name and Taxpayer Identification Number (TIN) matched IRS records.
     """
 
     summary: MatchSummaryCode

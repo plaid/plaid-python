@@ -80,6 +80,7 @@ class RawVerificationClient:
         gave_consent : IdentityVerificationConsent
 
         client_user_id : typing.Optional[ClientUserId]
+            A unique ID that identifies the end user in your system. Either a `user_id` or the `client_user_id` must be provided. This ID can also be used to associate user-specific data from other Plaid products. Financial Account Matching requires this field and the `/link/token/create` `client_user_id` to be consistent. Personally identifiable information, such as an email address or phone number, should not be used in the `client_user_id`.
 
         user_id : typing.Optional[PlaidUserId]
 
@@ -774,6 +775,7 @@ class AsyncRawVerificationClient:
         gave_consent : IdentityVerificationConsent
 
         client_user_id : typing.Optional[ClientUserId]
+            A unique ID that identifies the end user in your system. Either a `user_id` or the `client_user_id` must be provided. This ID can also be used to associate user-specific data from other Plaid products. Financial Account Matching requires this field and the `/link/token/create` `client_user_id` to be consistent. Personally identifiable information, such as an email address or phone number, should not be used in the `client_user_id`.
 
         user_id : typing.Optional[PlaidUserId]
 

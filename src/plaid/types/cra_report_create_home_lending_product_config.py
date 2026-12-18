@@ -10,7 +10,7 @@ from .cra_product_version import CraProductVersion
 
 class CraReportCreateHomeLendingProductConfig(UncheckedBaseModel):
     """
-    Requests the given version of the Home Lending product. Home Lending accepts no additional configuration today.
+    Deprecated. Requests a version of Home Lending Insights by its legacy product name. Use `cra_home_lending_insights`. Home Lending Insights accepts no additional configuration.
     """
 
     version: CraProductVersion

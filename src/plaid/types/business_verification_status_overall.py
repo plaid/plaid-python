@@ -2,4 +2,6 @@
 
 import typing
 
-BusinessVerificationStatusOverall = typing.Union[typing.Literal["active", "success", "failed"], typing.Any]
+BusinessVerificationStatusOverall = typing.Union[
+    typing.Literal["active", "success", "failed", "pending_review"], typing.Any
+]

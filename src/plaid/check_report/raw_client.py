@@ -525,17 +525,17 @@ class RawCheckReportClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CraCheckReportCreateResponse]:
         """
-        Use `/cra/check_report/create` to refresh data in an existing report. A Consumer Report will last for 24 hours before expiring; you should call any `/get` endpoints on the report before it expires. If a report expires, you can call `/cra/check_report/create` again to re-generate it and refresh the data in the report. The report is generated from all Items associated with the user, excluding [duplicate Items](https://plaid.com/docs/check/add-to-app/#duplicate-items) and Items that cannot supply data.
+        Use `/cra/check_report/create` to refresh data in an existing report. A Consumer Report will last for 24 hours before expiring; you should call any `/get` endpoints on the report before it expires. If a report expires, you can call `/cra/check_report/create` again to re-generate it and refresh the data in the report. The report is generated from all Items associated with the user, excluding [duplicate Items](https://plaid.com/docs/check/add-to-app-legacy/#duplicate-items) and Items that cannot supply data.
 
         Each call to `/cra/check_report/create` creates a new, independent report. `/get` endpoints will retrieve the most recently created report for the requested user.
 
         Parameters
         ----------
         webhook : str
-            The destination URL to which webhooks will be sent
+            The destination URL to which webhooks will be sent. When the request uses a delegated OAuth2 access token, the webhooks for this report go to the URL the partner provides here.
 
         days_requested : int
-            The number of days of data to request for the report. Maximum is 731; minimum is 180. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.
+            The number of days of data to request for the report. Maximum is 731.
 
         consumer_report_permissible_purpose : ConsumerReportPermissiblePurpose
 
@@ -1424,6 +1424,8 @@ class RawCheckReportClient:
         """
         The `/cra/check_report/verification/pdf/get` endpoint retrieves the most recent Consumer Report in PDF format, specifically formatted for Home Lending verification use cases. Before calling this endpoint, ensure that you've created a VOA report through Link or the `/cra/check_report/create` endpoint, and have received a `CHECK_REPORT_READY` or a `USER_CHECK_REPORT_READY` webhook.
 
+        If the Consumer Report was requested with fewer than 31 days of history, this endpoint returns `INSUFFICIENT_TRANSACTION_DATA` when generating an Employment Refresh PDF. To request a new report, set `cra_options.days_requested` on `/link/token/create` or `days_requested` on `/cra/check_report/create` to at least 31.
+
         The response to `/cra/check_report/verification/pdf/get` is the PDF binary data. The `request_id`  is returned in the `Plaid-Request-ID` header.
 
         Parameters
@@ -2023,17 +2025,17 @@ class AsyncRawCheckReportClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CraCheckReportCreateResponse]:
         """
-        Use `/cra/check_report/create` to refresh data in an existing report. A Consumer Report will last for 24 hours before expiring; you should call any `/get` endpoints on the report before it expires. If a report expires, you can call `/cra/check_report/create` again to re-generate it and refresh the data in the report. The report is generated from all Items associated with the user, excluding [duplicate Items](https://plaid.com/docs/check/add-to-app/#duplicate-items) and Items that cannot supply data.
+        Use `/cra/check_report/create` to refresh data in an existing report. A Consumer Report will last for 24 hours before expiring; you should call any `/get` endpoints on the report before it expires. If a report expires, you can call `/cra/check_report/create` again to re-generate it and refresh the data in the report. The report is generated from all Items associated with the user, excluding [duplicate Items](https://plaid.com/docs/check/add-to-app-legacy/#duplicate-items) and Items that cannot supply data.
 
         Each call to `/cra/check_report/create` creates a new, independent report. `/get` endpoints will retrieve the most recently created report for the requested user.
 
         Parameters
         ----------
         webhook : str
-            The destination URL to which webhooks will be sent
+            The destination URL to which webhooks will be sent. When the request uses a delegated OAuth2 access token, the webhooks for this report go to the URL the partner provides here.
 
         days_requested : int
-            The number of days of data to request for the report. Maximum is 731; minimum is 180. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.
+            The number of days of data to request for the report. Maximum is 731.
 
         consumer_report_permissible_purpose : ConsumerReportPermissiblePurpose
 
@@ -2921,6 +2923,8 @@ class AsyncRawCheckReportClient:
     ) -> typing.AsyncIterator[AsyncHttpResponse[typing.AsyncIterator[bytes]]]:
         """
         The `/cra/check_report/verification/pdf/get` endpoint retrieves the most recent Consumer Report in PDF format, specifically formatted for Home Lending verification use cases. Before calling this endpoint, ensure that you've created a VOA report through Link or the `/cra/check_report/create` endpoint, and have received a `CHECK_REPORT_READY` or a `USER_CHECK_REPORT_READY` webhook.
+
+        If the Consumer Report was requested with fewer than 31 days of history, this endpoint returns `INSUFFICIENT_TRANSACTION_DATA` when generating an Employment Refresh PDF. To request a new report, set `cra_options.days_requested` on `/link/token/create` or `days_requested` on `/cra/check_report/create` to at least 31.
 
         The response to `/cra/check_report/verification/pdf/get` is the PDF binary data. The `request_id`  is returned in the `Plaid-Request-ID` header.
 

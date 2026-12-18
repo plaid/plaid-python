@@ -15,6 +15,7 @@ from ..errors.internal_server_error import InternalServerError
 from ..errors.server_error import ServerError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unauthorized_error import UnauthorizedError
+from ..types.beta_incidents_v1get_response import BetaIncidentsV1GetResponse
 from ..types.beta_issues_v1get_response import BetaIssuesV1GetResponse
 from ..types.beta_issues_v1list_response import BetaIssuesV1ListResponse
 from ..types.beta_issues_v1match_identifier_type import BetaIssuesV1MatchIdentifierType
@@ -44,7 +45,7 @@ class RawIssuesClient:
         Parameters
         ----------
         issue_id : str
-            The KI- or INC-prefixed identifier of the issue to retrieve.
+            The KI-prefixed identifier of the known issue to retrieve.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -271,6 +272,124 @@ class RawIssuesClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def get_incidents_v1(
+        self, *, incident_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[BetaIncidentsV1GetResponse]:
+        """
+        Retrieve a customer-visible institution incident by its public identifier. Returns `INVALID_REQUEST` with error code `NOT_FOUND` if the incident does not exist or is not customer-visible.
+
+        Parameters
+        ----------
+        incident_id : str
+            The stable public identifier of the incident to retrieve.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[BetaIncidentsV1GetResponse]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "beta/incidents/v1/get",
+            method="POST",
+            json={
+                "incident_id": incident_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    BetaIncidentsV1GetResponse,
+                    construct_type(
+                        type_=BetaIncidentsV1GetResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if 400 <= _response.status_code < 500:
+                raise ClientRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                    status_code=_response.status_code,
+                )
+            if 500 <= _response.status_code < 600:
+                raise ServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                    status_code=_response.status_code,
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     def match_v1(
         self,
         *,
@@ -279,7 +398,7 @@ class RawIssuesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[BetaIssuesV1MatchResponse]:
         """
-        Match a Plaid identifier to institution issues that affect it.
+        Match a Plaid identifier to institution issues, incidents, announcements, and planned maintenance that affect it.
 
         Parameters
         ----------
@@ -405,7 +524,7 @@ class RawIssuesClient:
         Parameters
         ----------
         issue_id : str
-            The KI- or INC-prefixed identifier of the issue to subscribe to.
+            The KI-prefixed identifier of the known issue to subscribe to. Subscriptions to incidents are not currently supported.
 
         webhook : str
             The URL that will receive issue resolution webhooks.
@@ -527,7 +646,7 @@ class RawIssuesClient:
         Parameters
         ----------
         issue_id : str
-            The customer-visible KI- or INC-prefixed identifier of the issue to unsubscribe from.
+            The customer-visible KI-prefixed identifier of the known issue to unsubscribe from. Subscriptions to incidents are not currently supported.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1021,7 +1140,7 @@ class AsyncRawIssuesClient:
         Parameters
         ----------
         issue_id : str
-            The KI- or INC-prefixed identifier of the issue to retrieve.
+            The KI-prefixed identifier of the known issue to retrieve.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1248,6 +1367,124 @@ class AsyncRawIssuesClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    async def get_incidents_v1(
+        self, *, incident_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[BetaIncidentsV1GetResponse]:
+        """
+        Retrieve a customer-visible institution incident by its public identifier. Returns `INVALID_REQUEST` with error code `NOT_FOUND` if the incident does not exist or is not customer-visible.
+
+        Parameters
+        ----------
+        incident_id : str
+            The stable public identifier of the incident to retrieve.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[BetaIncidentsV1GetResponse]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "beta/incidents/v1/get",
+            method="POST",
+            json={
+                "incident_id": incident_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    BetaIncidentsV1GetResponse,
+                    construct_type(
+                        type_=BetaIncidentsV1GetResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if 400 <= _response.status_code < 500:
+                raise ClientRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                    status_code=_response.status_code,
+                )
+            if 500 <= _response.status_code < 600:
+                raise ServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Optional[PlaidError],
+                        construct_type(
+                            type_=typing.Optional[PlaidError],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                    status_code=_response.status_code,
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     async def match_v1(
         self,
         *,
@@ -1256,7 +1493,7 @@ class AsyncRawIssuesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[BetaIssuesV1MatchResponse]:
         """
-        Match a Plaid identifier to institution issues that affect it.
+        Match a Plaid identifier to institution issues, incidents, announcements, and planned maintenance that affect it.
 
         Parameters
         ----------
@@ -1382,7 +1619,7 @@ class AsyncRawIssuesClient:
         Parameters
         ----------
         issue_id : str
-            The KI- or INC-prefixed identifier of the issue to subscribe to.
+            The KI-prefixed identifier of the known issue to subscribe to. Subscriptions to incidents are not currently supported.
 
         webhook : str
             The URL that will receive issue resolution webhooks.
@@ -1504,7 +1741,7 @@ class AsyncRawIssuesClient:
         Parameters
         ----------
         issue_id : str
-            The customer-visible KI- or INC-prefixed identifier of the issue to unsubscribe from.
+            The customer-visible KI-prefixed identifier of the known issue to unsubscribe from. Subscriptions to incidents are not currently supported.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

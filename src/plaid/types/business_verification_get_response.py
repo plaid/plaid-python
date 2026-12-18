@@ -5,7 +5,6 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
-from .business_digital_presence_check import BusinessDigitalPresenceCheck
 from .business_risk_check import BusinessRiskCheck
 from .business_search_terms import BusinessSearchTerms
 from .business_verification_check import BusinessVerificationCheck
@@ -13,6 +12,9 @@ from .business_verification_id import BusinessVerificationId
 from .business_verification_requested_checks import BusinessVerificationRequestedChecks
 from .business_verification_shareable_url import BusinessVerificationShareableUrl
 from .business_verification_status_overall import BusinessVerificationStatusOverall
+from .business_verification_template_reference import BusinessVerificationTemplateReference
+from .business_verification_warning import BusinessVerificationWarning
+from .business_watchlist_screening_check import BusinessWatchlistScreeningCheck
 from .client_user_id import ClientUserId
 from .request_id import RequestId
 from .timestamp import Timestamp
@@ -25,6 +27,7 @@ class BusinessVerificationGetResponse(UncheckedBaseModel):
     """
 
     id: BusinessVerificationId
+    template: BusinessVerificationTemplateReference
     client_user_id: ClientUserId
     created_at: Timestamp
     completed_at: typing.Optional[TimestampNullable] = None
@@ -34,9 +37,13 @@ class BusinessVerificationGetResponse(UncheckedBaseModel):
     search_terms: BusinessSearchTerms
     business_verification: typing.Optional[BusinessVerificationCheck] = None
     risk_check: typing.Optional[BusinessRiskCheck] = None
-    digital_presence_check: typing.Optional[BusinessDigitalPresenceCheck] = None
+    watchlist_screening: typing.Optional[BusinessWatchlistScreeningCheck] = None
     request_id: RequestId
     shareable_url: typing.Optional[BusinessVerificationShareableUrl] = None
+    warnings: typing.List[BusinessVerificationWarning] = pydantic.Field()
+    """
+    Warnings about unavailable or incomplete verification data. An empty array means there are no warnings for this business verification.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

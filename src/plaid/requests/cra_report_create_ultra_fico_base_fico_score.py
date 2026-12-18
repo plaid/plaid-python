@@ -25,7 +25,7 @@ class CraReportCreateUltraFicoBaseFicoScoreParams(typing_extensions.TypedDict):
 
     did_inquiries_adversely_affect_score: typing_extensions.NotRequired[typing.Optional[bool]]
     """
-    Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag.
+    Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag. If `true`, `reason_codes` must contain exactly four entries.
     """
 
     base_fico_score_version: CraUltraFicoBaseFicoScoreVersion

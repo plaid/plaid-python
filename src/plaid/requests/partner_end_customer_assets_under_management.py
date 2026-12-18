@@ -10,3 +10,6 @@ class PartnerEndCustomerAssetsUnderManagementParams(typing_extensions.TypedDict)
 
     amount: float
     iso_currency_code: str
+    """
+    The ISO-4217 currency code. Only `USD` is supported.
+    """

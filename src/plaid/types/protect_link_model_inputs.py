@@ -19,7 +19,7 @@ class ProtectLinkModelInputs(UncheckedBaseModel):
 
     require_extracted_data: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Controls whether transaction extraction must be complete before scoring. If `false` (default), returns a score whether or not transaction extraction is complete, as long as the link session is finished; if data has been extracted it will still be included in the score computation. If `true`, returns HTTP 400 with `error_type` = `INVALID_REQUEST` and `error_code` = `FAILED_PRECONDITION` if extraction is still in progress; once data is ready a score will be returned normally.
+    Deprecated. For Trust Index Link session models, Plaid ignores this field.
     """
 
     if IS_PYDANTIC_V2:

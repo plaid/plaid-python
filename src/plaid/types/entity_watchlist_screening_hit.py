@@ -10,6 +10,7 @@ from .entity_screening_hit_data import EntityScreeningHitData
 from .entity_watchlist_code import EntityWatchlistCode
 from .entity_watchlist_screening_hit_id import EntityWatchlistScreeningHitId
 from .internal_uid import InternalUid
+from .screening_hit_adverse_media import ScreeningHitAdverseMedia
 from .source_uid import SourceUid
 from .timestamp import Timestamp
 from .timestamp_nullable import TimestampNullable
@@ -18,7 +19,7 @@ from .watchlist_screening_hit_status import WatchlistScreeningHitStatus
 
 class EntityWatchlistScreeningHit(UncheckedBaseModel):
     """
-    Data from a government watchlist that has been attached to the screening.
+    Data from a government watchlist or adverse media coverage that has been attached to the screening.
     """
 
     id: EntityWatchlistScreeningHitId
@@ -40,6 +41,7 @@ class EntityWatchlistScreeningHit(UncheckedBaseModel):
 
     analysis: typing.Optional[EntityScreeningHitAnalysis] = None
     data: typing.Optional[EntityScreeningHitData] = None
+    adverse_media: typing.Optional[ScreeningHitAdverseMedia] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

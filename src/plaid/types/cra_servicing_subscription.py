@@ -5,10 +5,10 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .cra_report_product import CraReportProduct
 from .cra_report_scope import CraReportScope
 from .cra_subscription_cadence import CraSubscriptionCadence
 from .cra_subscription_id import CraSubscriptionId
-from .cra_subscription_product_config import CraSubscriptionProductConfig
 from .new_user_id import NewUserId
 
 
@@ -26,9 +26,14 @@ class CraServicingSubscription(UncheckedBaseModel):
     The webhook URL Plaid sends report-update notifications to for this subscription, or null if none is set.
     """
 
-    products: typing.List[CraSubscriptionProductConfig] = pydantic.Field()
+    products: typing.List[CraReportProduct] = pydantic.Field()
     """
     The products this subscription covers, each with the options it is configured with.
+    """
+
+    days_requested: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    The number of days of history included in each report the subscription generates. Null for subscriptions without a `cadence`.
     """
 
     if IS_PYDANTIC_V2:

@@ -10,13 +10,14 @@ from ..types.timestamp import Timestamp
 from ..types.timestamp_nullable import TimestampNullable
 from ..types.watchlist_screening_hit_id import WatchlistScreeningHitId
 from ..types.watchlist_screening_hit_status import WatchlistScreeningHitStatus
+from .screening_hit_adverse_media import ScreeningHitAdverseMediaParams
 from .screening_hit_analysis import ScreeningHitAnalysisParams
 from .screening_hit_data import ScreeningHitDataParams
 
 
 class WatchlistScreeningHitParams(typing_extensions.TypedDict):
     """
-    Data from a government watchlist or PEP list that has been attached to the screening.
+    Data from a government watchlist, PEP list, or adverse media coverage that has been attached to the screening.
     """
 
     id: WatchlistScreeningHitId
@@ -38,3 +39,4 @@ class WatchlistScreeningHitParams(typing_extensions.TypedDict):
 
     analysis: typing_extensions.NotRequired[ScreeningHitAnalysisParams]
     data: typing_extensions.NotRequired[ScreeningHitDataParams]
+    adverse_media: typing_extensions.NotRequired[typing.Optional[ScreeningHitAdverseMediaParams]]
