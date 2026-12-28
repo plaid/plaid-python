@@ -128,7 +128,7 @@ response = await client.accounts.get(access_token=access_token)
 
 ### Retries
 
-Like the previous SDK, the new SDK does not retry failed requests by default. To retry requests that fail with HTTP 408, 409, 429, or any 5xx status, set `max_retries` on the client, or pass `request_options={"max_retries": 2}` on one call. `max_retries` counts retries after the first attempt. It also retries requests that fail to connect, except with the optional aiohttp transport, which reports a refused connection as a timeout. The SDK does not retry timeouts, or a connection that closes before a response arrives.
+The new SDK does not retry failed requests by default. The previous SDK retried requests that failed to connect up to 3 times, which is `urllib3`'s default, but did not retry HTTP errors. To retry requests that fail with HTTP 408, 409, 429, or any 5xx status, set `max_retries` on the client, or pass `request_options={"max_retries": 2}` on one call. `max_retries` counts retries after the first attempt. It also retries requests that fail to connect, except with the optional aiohttp transport, which reports a refused connection as a timeout. The SDK does not retry timeouts, or a connection that closes before a response arrives.
 
 Before enabling retries for operations that move money, such as `/transfer/create` or `/payment_initiation/payment/create`, make sure a repeated request is safe. A request that failed with a 5xx error may already have succeeded.
 
@@ -146,6 +146,8 @@ client = Plaid(
     httpx_client=httpx.Client(proxy="http://proxy.example.com:8080", timeout=None),
 )
 ```
+
+The `proxy` argument requires `httpx` 0.26 or later. On earlier versions, use `proxies` instead.
 
 To send additional headers on one request, pass `request_options={"additional_headers": {...}}`. To send them on every request, pass `headers` to the constructor.
 
@@ -167,7 +169,7 @@ Replace each call to the previous SDK with the equivalent call to the new SDK. T
 | Downloads            | File                                       | Iterator of `bytes`                                       |
 | Pagination           | Your own loop                              | Pager on supported endpoints                              |
 | Status and headers   | `_return_http_data_only=False`             | `with_raw_response`                                       |
-| Retries              | None                                       | None unless you set `max_retries`                         |
+| Retries              | Up to 3 for connection failures            | None unless you set `max_retries`                         |
 | Field names          | `snake_case`                               | `snake_case`, with some model and method-name changes     |
 
 **Previous SDK**
@@ -222,7 +224,7 @@ Enums are strings, such as `"transactions"`, rather than model classes such as `
 
 ### Default values
 
-The previous SDK's request models filled in some fields that you did not set, such as `count: 100` on `TransactionsSyncRequest`. These values are the defaults listed for each field in the [API reference](https://plaid.com/docs/api/), which Plaid also applies when a field is omitted. The new SDK sends only the arguments you pass, so you do not need to set these values yourself.
+The previous SDK's request models filled in some required fields that you did not set: `days_requested` (`365`) on `CashflowReportRefreshRequest`, `gave_consent` (`False`) on `IdentityVerificationCreateRequest`, and `product` on each Plaid Check product configuration. The new SDK sends only the arguments you pass, so pass these values yourself.
 
 ### Nullable fields
 

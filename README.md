@@ -86,6 +86,7 @@ except plaid.ApiException as e:
         # for the user and initialize Link in update mode to
         # restore access to this user's data
         # see https://plaid.com/docs/link/update-mode/
+        ...
     else:
         ...
 ```
@@ -230,7 +231,7 @@ FILE.close()
 
 ### 8.0.0 or later to latest
 
-Migrating from version 8.0.0 or later of the library to a recent version should involve very minor integration changes. Many customers will not need to make changes to their integrations at all. To see a list of all potentially-breaking changes since your current version, see the [client library changelog](https://github.com/plaid/plaid-python/blob/master/CHANGELOG.md) and search for "Breaking changes in this version". Breaking changes are annotated at the top of each major version header.
+Migrating from version 8.0.0 or later of the library to a recent version should involve very minor integration changes. Many customers will not need to make changes to their integrations at all. To see a list of all potentially-breaking changes since your current version, see the [client library changelog](https://github.com/plaid/plaid-python/blob/master/CHANGELOG.md) and search for "Breaking".
 
 ### Pre-8.0.0 to latest
 
@@ -301,11 +302,13 @@ try:
     client.Auth.get(access_token)
 except ItemError as e:
     if e.code == 'ITEM_LOGIN_REQUIRED':
+        ...
     else:
         ...
 except APIError as e:
     if e.code == 'PLANNED_MAINTENANCE':
         # inform user
+        ...
     else:
         ...
 ```
@@ -321,7 +324,9 @@ try:
 except plaid.ApiException as e:
     response = json.loads(e.body)
     if response['error_code'] == 'ITEM_LOGIN_REQUIRED':
+        ...
     else:
+        ...
 ```
 
 #### Data type changes
